@@ -126,6 +126,22 @@ export default function FriendTree({ friends, quality }: Props) {
   const safeProfileNote = activeFriend && ['public-bio', 'public-limited'].includes(activeFriend.profileStatus) && activeFriend.profileSummary
     ? activeFriend.profileSummary
     : 'Public bio confirm nahi hui—face se pehchaan ya details guess nahi ki.';
+  // Arrow navigation: scroll to the friend's slice of the section so scroll
+  // stays the single source of truth (the index reconciles as it travels).
+  const stepFriend = (delta: number) => {
+    const root = section.current;
+    if (!root || !friends.length) return;
+    const rect = root.getBoundingClientRect();
+    const docTop = rect.top + window.scrollY;
+    const travel = Math.max(1, root.offsetHeight - window.innerHeight);
+    const index = (friendIndexRef.current + delta + friends.length) % friends.length;
+    friendIndexRef.current = index;
+    setActiveFriendIndex(index);
+    const target = docTop + ((index + .5) / friends.length) * travel;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.__saareLenis) window.__saareLenis.scrollTo(target, reduced ? { immediate: true } : { duration: .6 });
+    else window.scrollTo({ top: target, behavior: reduced ? 'instant' : 'smooth' });
+  };
   return <>
     <div className="friend-tree-intro">
       <div><p>ONE ROOT · {friends.length} DOST · ONE FULL ORBIT</p><h3 id="friend-tree-title"><span data-scramble>Ek hi jad se.</span><br /><em data-scramble>Har apni direction.</em></h3></div>
@@ -135,6 +151,10 @@ export default function FriendTree({ friends, quality }: Props) {
     <div className="friend-tree-stage">
       <canvas ref={canvas} className="friend-tree-webgl" aria-hidden="true" />
       <div className="friend-tree-header"><span>SAKURA FORM · RED HEART-TREE LEAVES</span><div className="friend-tree-controls"><span>SCROLL TO ROTATE · MEET THE GANG</span><button type="button" className="friend-tree-motion-toggle" onClick={() => { playSfx('tap'); setSelfieOpen(true); }}>SELFIE LO</button><button type="button" className="friend-tree-motion-toggle" aria-pressed={rotationEnabled} onClick={() => { playSfx('tap'); setRotationEnabled(value => !value); }}>{rotationEnabled ? 'PAUSE ROTATION' : 'START ROTATION'}</button></div></div>
+      <div className="friend-tree-step">
+        <button type="button" aria-label="Pichla dost" onClick={() => { playSfx('tap'); stepFriend(-1); }}>‹</button>
+        <button type="button" aria-label="Agla dost" onClick={() => { playSfx('tap'); stepFriend(1); }}>›</button>
+      </div>
       {activeFriend && <div key={activeFriend.slug} className="friend-tree-friend-card" aria-live="polite">
         <div className="friend-tree-friend-meta"><span>YAAR {String(activeFriendIndex + 1).padStart(2, '0')} / {String(friends.length).padStart(2, '0')}</span><span>AUTO · SCROLL</span></div>
         <h4 data-scramble>{activeFriend.name}</h4>
