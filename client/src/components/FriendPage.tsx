@@ -49,7 +49,7 @@ export default function FriendPage() {
       <div className="friend-profile-hero-inner">
         <Link className="friend-breadcrumb" to="/#friends" onClick={() => playSfx('flip')}>← APNI GANG / FRIEND FILE</Link>
         <p className="friend-profile-kicker">SAARE YAAR ARCHIVE · EK DOST KA SCENE</p>
-        <h1>{friend.name}<em>.</em></h1>
+        <h1><span data-scramble>{friend.name}</span><em>.</em></h1>
         <p className="friend-profile-role">{friend.role}</p>
         <p className="friend-profile-deck">Har yaar ka apna ek corner. Yeh page purani tribute aur sirf utni public profile info rakhta hai jitni responsibly verify ho saki—baaki hum guess nahi karte.</p>
         <div className="friend-profile-chips"><span>ONE OF 30</span><span>ORIGINAL FRIEND TRIBUTE</span><span>NO LOGIN · NO TRACKING PROFILE</span></div>

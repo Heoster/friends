@@ -36,8 +36,8 @@ export default function HeosterPage() {
     <section className="heoster-hero">
       <OrbitCanvas />
       <span className="section-label-inline">EK ALAG PAGE · PAR APNI HI KAHANI</span>
-      <p className="heoster-hello">Dosto, ek baat bolun?</p>
-      <h1>MAIN<br /><em>HEOSTER.</em></h1>
+      <p className="heoster-hello" data-scramble>Dosto, ek baat bolun?</p>
+      <h1><span data-scramble>MAIN</span><br /><em data-scramble>HEOSTER.</em></h1>
       <p className="heoster-lead">Online Harsh Saini ko log Heoster ke naam se jaante hain. Par tum logon ke liye main wahi class wala dost hoon—jo group ki photos aur yaadein code karke ek jagah rakh deta hai.</p>
       <a className="arrow-link" href="#meri-story" onClick={() => playSfx('flip')}>Thoda aur sun <span>↓</span></a>
       <div className="heoster-facts"><div><strong>Web + AI</strong><span>Self-described build focus</span></div><div><strong>CODEEX-AI</strong><span>Founder · public profile ke mutabik</span></div><div><strong>Three.js + GSAP</strong><span>Is memory-site ka motion stack</span></div></div>

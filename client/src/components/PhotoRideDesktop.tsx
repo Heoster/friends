@@ -163,11 +163,11 @@ export default function PhotoRide({ frames }: Props) {
         <canvas ref={canvas} className="memory-scene" aria-label="Teen-dimensional side-scrolling yaadon ki gallery" />
         {!webgl && <img className="ride-fallback" src={current?.image} alt={current?.alt || 'School friends ki photo'} />}
         <div className="ride-vignette" aria-hidden="true" />
-        <div className="ride-topline"><span>02 / PHOTO RIDE</span><span>SCROLL KARO · FRAMES SIDE MEIN CHALENGE</span></div>
+        <div className="ride-topline"><span data-scramble>02 / PHOTO RIDE</span><span>SCROLL KARO · FRAMES SIDE MEIN CHALENGE</span></div>
         <div key={current?.id} className="ride-caption" aria-live="polite">
           <span className="ride-counter">FRAME {String(active + 1).padStart(2, '0')} / {String(frames.length).padStart(2, '0')}</span>
           <p className="ride-source">{current?.collection || 'SARE YAAR ARCHIVE'}</p>
-          <h2>{current?.title || 'Ek minute, yeh waali dekho.'}</h2>
+          <h2 data-scramble>{current?.title || 'Ek minute, yeh waali dekho.'}</h2>
           <p>{current?.caption || 'Har photo ke peeche apna ek scene hai, yaar.'}</p>
         </div>
         <div className="ride-controls"><button type="button" onClick={() => go(-1)} disabled={active === 0} aria-label="Pichhla frame">←</button><div className="ride-progress"><span style={{ width: `${frames.length < 2 ? 100 : active / (frames.length - 1) * 100}%` }} /></div><button type="button" onClick={() => go(1)} disabled={active === frames.length - 1} aria-label="Agla frame">→</button></div>

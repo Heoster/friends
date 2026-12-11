@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } fr
 import type { Memory } from '../types';
 import { loadPhotos } from '../lib/photoData';
 import { playSfx } from '../lib/sfx';
+import { lockPageScroll, unlockPageScroll } from '../lib/scrollLock';
 
 type Props = { onToast: (message: string) => void; initialPhotoId?: string };
 type Filter = 'all' | 'Walle Pals' | 'SARE YAAR' | 'Earlier';
@@ -15,6 +16,16 @@ export default function PhotoArchive({ onToast, initialPhotoId }: Props) {
   const [selected, setSelected] = useState<Memory | null>(null);
   const lastAutoOpened = useRef<string | null>(null);
   const closeSelected = useCallback(() => setSelected(null), []);
+  // Swipe (touch, via GSAP Observer) and arrow keys step through the filtered
+  // set without closing the viewer.
+  const stepPhoto = useCallback((delta: number) => {
+    setSelected(current => {
+      if (!current) return current;
+      const index = photos.findIndex(item => item.id === current.id);
+      const next = index >= 0 ? photos[index + delta] : undefined;
+      return next ?? current;
+    });
+  }, [photos]);
   const [infoOpen, setInfoOpen] = useState<string[]>([]);
   const [hearted, setHearted] = useState<string[]>(() => {
     try { return JSON.parse(localStorage.getItem('saare-hearts') || '[]') as string[]; } catch { return []; }
@@ -83,9 +94,9 @@ export default function PhotoArchive({ onToast, initialPhotoId }: Props) {
 
   return (
     <section className="archive-section section-pad" id="archive" aria-labelledby="archive-title">
-      <div className="section-label"><span>03 / SAARI PHOTOS, BINA SKIP KIYE</span><span>{loading ? 'ALBUM KHUL RAHA HAI…' : `${filteredCount} frames · har ek ka note`}</span></div>
-      <div className="archive-heading"><div><p className="side-whisper">Ab araam se scroll kar.</p><h2 id="archive-title">Har photo ka<br /><em>apna scene.</em></h2></div><p>Photo ke upar cursor lao—caption, source aur baaki info tabhi dikhegi. Phone par INFO dabao. Full image kholne ke liye photo tap/click karo.</p></div>
-      <div className="archive-tools"><label className="search-control"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Koi photo ya keyword dhoondo…" aria-label="Photo aur caption search karo" /></label><div className="filter-pills" role="group" aria-label="Photo sources">{filters.map(item => <button key={item.key} className={filter === item.key ? 'active' : ''} type="button" onClick={() => { playSfx('tap'); setFilter(item.key); }}>{item.text}</button>)}</div></div>
+      <div className="section-label"><span data-scramble>03 / SAARI PHOTOS, BINA SKIP KIYE</span><span>{loading ? 'ALBUM KHUL RAHA HAI…' : `${filteredCount} frames · har ek ka note`}</span></div>
+      <div className="archive-heading"><div><p className="side-whisper" data-scramble>Ab araam se scroll kar.</p><h2 id="archive-title"><span data-scramble>Har photo ka</span><br /><em data-scramble>apna scene.</em></h2></div><p>Photo ke upar cursor lao—caption, source aur baaki info tabhi dikhegi. Phone par INFO dabao. Full image kholne ke liye photo tap/click karo.</p></div>
+      <div className="archive-tools"><label className="search-control"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Koi photo ya keyword dhoondo…" aria-label="Photo aur caption search karo" /></label><div className="filter-pills" role="group" aria-label="Photo sources" data-lenis-prevent>{filters.map(item => <button key={item.key} className={filter === item.key ? 'active' : ''} type="button" onClick={() => { playSfx('tap'); setFilter(item.key); }}>{item.text}</button>)}</div></div>
       <p className="search-status" aria-live="polite">{loading ? 'Purana album khol raha hoon…' : error || `${filteredCount} frames mil gaye — apni pasand se khol ke dekh.`}</p>
       {error && <div className="api-error"><p>{error}</p><button type="button" onClick={() => setQuery(value => value + ' ')}>Try again</button></div>}
       <div className="archive-grid" aria-live="polite">
@@ -111,23 +122,69 @@ export default function PhotoArchive({ onToast, initialPhotoId }: Props) {
         {loading && Array.from({ length: 8 }, (_, index) => <div key={index} className="archive-skeleton" aria-hidden="true" />)}
       </div>
       <div className="archive-end"><span>LIKES SIRF IS DEVICE PAR SAVE HOTE HAIN. LOGIN NAHI, SERVER NAHI.</span><a href="/photo-metadata.json" download>59 unique photos ka metadata JSON ↓</a></div>
-      {selected && <PhotoDialog photo={selected} liked={heartMap.has(selected.id)} onHeart={() => toggleHeart(selected)} onShare={() => void sharePhoto(selected)} onClose={closeSelected} />}
+      {selected && <PhotoDialog photo={selected} liked={heartMap.has(selected.id)} onHeart={() => toggleHeart(selected)} onShare={() => void sharePhoto(selected)} onClose={closeSelected} onStep={stepPhoto} />}
     </section>
   );
 }
 
-function PhotoDialog({ photo, liked, onHeart, onShare, onClose }: { photo: Memory; liked: boolean; onHeart: () => void; onShare: () => void; onClose: () => void }) {
+function PhotoDialog({ photo, liked, onHeart, onShare, onClose, onStep }: { photo: Memory; liked: boolean; onHeart: () => void; onShare: () => void; onClose: () => void; onStep: (delta: number) => void }) {
   const [zoom, setZoom] = useState(1);
   const setZoomLevel = (value: number) => setZoom(Math.max(1, Math.min(3, Math.round(value * 100) / 100)));
   const dialogRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const viewerRef = useRef<HTMLDivElement>(null);
+  // Latest-step ref: the effect below must not re-run (and re-steal focus)
+  // whenever the photo list identity changes.
+  const stepRef = useRef(onStep);
+  stepRef.current = onStep;
+  const zoomRef = useRef(1);
+  zoomRef.current = zoom;
+  useEffect(() => setZoom(1), [photo.id]);
   useEffect(() => {
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    lockPageScroll();
     closeRef.current?.focus({ preventScroll: true });
+    // React registers onWheel passively, so preventDefault() in JSX is ignored
+    // there: attach a real non-passive listener so wheel zoom doesn't also
+    // scroll the modal or the page behind it.
+    const viewer = viewerRef.current;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      setZoom(current => Math.max(1, Math.min(3, Math.round((current + (event.deltaY < 0 ? .2 : -.2)) * 100) / 100)));
+    };
+    viewer?.addEventListener('wheel', onWheel, { passive: false });
+    // GSAP Observer: horizontal swipes on the image page through the set.
+    // lockAxis keeps vertical gestures scrolling the modal, allowClicks keeps
+    // tap-to-zoom working, and preventDefault:false leaves native panning of a
+    // zoomed image untouched (swipe-stepping is paused while zoomed).
+    let cancelled = false;
+    let killSwipe: (() => void) | null = null;
+    void (async () => {
+      const { default: Observer } = await import('gsap/Observer');
+      if (cancelled || !viewer) return;
+      let pressX: number | null = null;
+      const observer = Observer.create({
+        target: viewer,
+        type: 'touch',
+        lockAxis: true,
+        dragMinimum: 8,
+        allowClicks: true,
+        preventDefault: false,
+        onPress: self => { pressX = self.startX ?? null; },
+        onRelease: self => {
+          const startX = pressX;
+          pressX = null;
+          if (startX == null || self.axis !== 'x' || zoomRef.current > 1.05) return;
+          const distance = (self.x ?? startX) - startX;
+          if (Math.abs(distance) > 55) stepRef.current(distance < 0 ? 1 : -1);
+        },
+      });
+      killSwipe = () => observer.kill();
+    })();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { event.preventDefault(); onClose(); return; }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); stepRef.current(-1); return; }
+      if (event.key === 'ArrowRight') { event.preventDefault(); stepRef.current(1); return; }
       if (event.key !== 'Tab') return;
       const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],input:not(:disabled),[tabindex]:not([tabindex="-1"])') || []);
       if (!focusable.length) { event.preventDefault(); return; }
@@ -137,16 +194,19 @@ function PhotoDialog({ photo, liked, onHeart, onShare, onClose }: { photo: Memor
     };
     window.addEventListener('keydown', onKey);
     return () => {
+      cancelled = true;
+      killSwipe?.();
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = oldOverflow;
+      viewer?.removeEventListener('wheel', onWheel);
+      unlockPageScroll();
       if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
     };
   }, [onClose]);
   return (
     <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-      <section ref={dialogRef} className="photo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabIndex={-1}>
+      <section ref={dialogRef} className="photo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabIndex={-1} data-lenis-prevent>
         <button ref={closeRef} className="modal-close" type="button" aria-label="Band karo" onClick={onClose}>×</button>
-        <div className="photo-viewer" onWheel={event => { event.preventDefault(); setZoomLevel(zoom + (event.deltaY < 0 ? .2 : -.2)); }}>
+        <div className="photo-viewer" ref={viewerRef}>
           <img src={photo.image} alt={photo.alt} style={{ transform: `scale(${zoom})`, cursor: zoom === 1 ? 'zoom-in' : 'zoom-out' }} onClick={() => setZoomLevel(zoom === 1 ? 1.5 : 1)} title="Click to zoom; scroll or use the zoom buttons" />
           <div className="photo-zoom-controls" aria-label="Photo zoom controls"><button type="button" aria-label="Zoom out" disabled={zoom <= 1} onClick={() => setZoomLevel(zoom - .25)}>−</button><span aria-live="polite">{Math.round(zoom * 100)}%</span><button type="button" aria-label="Zoom in" disabled={zoom >= 3} onClick={() => setZoomLevel(zoom + .25)}>+</button><button type="button" aria-label="Reset zoom" onClick={() => setZoomLevel(1)}>Reset</button></div>
         </div>

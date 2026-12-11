@@ -28,9 +28,13 @@ export default function PhotoRide({ frames }: Props) {
 function MobilePhotoRide({ frames }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
+  const lockUntil = useRef(0);
   const [active, setActive] = useState(0);
   const updateFrame = useCallback(() => {
     frame.current = 0;
+    // While an arrow-driven programmatic scroll is settling, the nearest-card
+    // math would flip the counter back to the previous frame mid-animation.
+    if (performance.now() < lockUntil.current) return;
     const node = track.current;
     if (!node) return;
     const center = node.getBoundingClientRect().left + node.clientWidth / 2;
@@ -47,10 +51,20 @@ function MobilePhotoRide({ frames }: Props) {
   const go = (direction: number) => {
     playSfx('flip');
     const next = Math.max(0, Math.min(frames.length - 1, active + direction));
-    track.current?.children.item(next)?.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      block: 'nearest', inline: 'center',
-    });
+    const node = track.current;
+    const child = node?.children.item(next) as HTMLElement | null;
+    if (node && child) {
+      // Scroll the track itself (never scrollIntoView, which can jerk the whole
+      // page vertically) to centre the target card; CSS snap keeps it exact.
+      const delta = child.getBoundingClientRect().left - node.getBoundingClientRect().left - (node.clientWidth - child.clientWidth) / 2;
+      lockUntil.current = performance.now() + 450;
+      node.scrollTo({
+        left: node.scrollLeft + delta,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+      // Re-sync with the final resting position once the lock window closes.
+      window.setTimeout(() => { lockUntil.current = 0; updateFrame(); }, 470);
+    }
     setActive(next);
   };
   useEffect(() => () => { if (frame.current) cancelAnimationFrame(frame.current); }, []);
@@ -58,9 +72,9 @@ function MobilePhotoRide({ frames }: Props) {
   const current = frames[active] || frames[0];
   return <section className="ride-section ride-section-mobile" id="ride" aria-label="Swipeable school photo memories">
     <div className="ride-mobile-shell">
-      <div className="ride-mobile-header"><span>02 / PHOTO RIDE</span><span>SWIPE KARO · APNI SPEED PAR</span></div>
+      <div className="ride-mobile-header"><span data-scramble>02 / PHOTO RIDE</span><span>SWIPE KARO · APNI SPEED PAR</span></div>
       <div className="ride-mobile-intro"><p>Ek-ek frame. Koi jaldi nahi.</p><h2>Yaadon ko <em>araam se</em> dekho.</h2></div>
-      <div className="ride-mobile-track" ref={track} onScroll={onScroll} aria-label="Swipe horizontally through memory photos">
+      <div className="ride-mobile-track" ref={track} onScroll={onScroll} aria-label="Swipe horizontally through memory photos" data-lenis-prevent>
         {frames.map((photo, index) => <article className="ride-mobile-card" key={photo.id} aria-label={`Frame ${index + 1} of ${frames.length}`}>
           <div className="ride-mobile-image-frame"><img src={photo.image} alt={photo.alt || photo.title} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" width={photo.width || 900} height={photo.height || 650}/></div>
           <div className="ride-mobile-copy"><span className="ride-mobile-index">FRAME {String(index + 1).padStart(2, '0')} / {String(frames.length).padStart(2, '0')} · {photo.collection || 'SARE YAAR ARCHIVE'}</span><h3>{photo.title || 'Ek minute, yeh waali dekho.'}</h3><p>{photo.caption || 'Har photo ke peeche apna ek scene hai, yaar.'}</p></div>
