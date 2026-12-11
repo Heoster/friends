@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { Friend } from '../types';
 import { playSfx } from '../lib/sfx';
 import { loadFriends } from '../lib/friendData';
 import { applyRouteSeo } from '../lib/seo';
+
+const FriendGodswood = lazy(() => import('./FriendGodswood'));
 
 const labels: Record<Friend['profileStatus'], string> = {
   'public-bio': 'Public bio · self-described',
@@ -56,6 +58,10 @@ export default function FriendPage() {
       </div>
       <span className="friend-file-number">FILE / {friend.slug.toUpperCase()}</span>
     </section>
+
+    <Suspense fallback={<div className="friend-godswood-loading">Godswood grow ho raha hai…</div>}>
+      <FriendGodswood friendName={friend.name} />
+    </Suspense>
 
     <section className="friend-profile-body">
       <div className="section-label"><span>FRIEND FILE / {friend.name.toUpperCase()}</span><span>OLD SCHOOL PAGE → PRESENT-DAY PUBLIC BIO CHECK</span></div>

@@ -461,3 +461,33 @@ button:not(:disabled):active{transform:translate(var(--mx,0px),var(--my,0px)) sc
   html.wind-gust{--wind-amp:4.6px}
   .archive-card h3,.friend-card h3{animation:none}
 }
+
+/* ——— Friend-page Godswood: compact stage + a nameplate with exactly one
+   name — the friend's. Scene canvas is WebGL; fallback shows when absent. ——— */
+.friend-godswood{position:relative;height:78svh;min-height:480px;overflow:hidden;background:radial-gradient(ellipse at 50% 56%,#f2ead8 0%,#e8e2d4 58%,#d9d0bd 100%);border-block:1px solid var(--line)}
+.friend-godswood-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.friend-godswood-controls{position:absolute;z-index:4;top:18px;right:clamp(16px,4vw,64px)}
+.friend-godswood-plate{position:absolute;z-index:3;left:0;right:0;bottom:7%;text-align:center;pointer-events:none;text-shadow:0 1px 0 #eee9dc99}
+.friend-godswood-plate span{font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8d643e}
+.friend-godswood-plate h2{font:600 clamp(44px,7vw,92px)/.95 var(--serif);letter-spacing:-.05em;color:#26392c;margin:8px 0 0}
+.friend-godswood.tree-webgl-failed .friend-godswood-canvas{display:none}
+.friend-godswood.tree-webgl-failed .tree-webgl-fallback-message{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,80%);text-align:center;border:1px solid #56624766;background:#f2ebdd;padding:20px;font:12px/1.7 var(--sans);color:#526457}
+.friend-godswood-loading{height:42svh;min-height:280px;display:grid;place-items:center;background:#e8e2d4;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8d643e}
+@media(max-width:700px){.friend-godswood{height:66svh;min-height:380px}}
+
+/* ——— Godswood selfie dialog: live mirrored camera bubble over the tree
+   snapshot, composed to a downloadable PNG. ——— */
+.selfie-backdrop{position:fixed;inset:0;z-index:56;background:#0a1c16c9;backdrop-filter:blur(4px);display:grid;place-items:center;padding:14px}
+.selfie-dialog{position:relative;width:min(680px,100%);max-height:92svh;overflow:auto;background:var(--paper);padding:26px 26px 24px;box-shadow:0 24px 90px #071a13a8;border-top:4px solid var(--marigold);color:var(--ink)}
+.selfie-dialog h2{font:600 clamp(26px,4vw,36px)/1.05 var(--serif);letter-spacing:-.04em;margin:8px 0 14px}
+.selfie-frame{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e8e2d4;border:1px solid var(--line)}
+.selfie-tree{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.selfie-cam{position:absolute;right:4%;bottom:9%;height:36%;aspect-ratio:1;object-fit:cover;transform:scaleX(-1);border-radius:50%;border:4px solid #f5f0e4;box-shadow:0 0 0 2px #8d643e,0 8px 24px #18372f55;background:#18372f}
+.selfie-cam.is-hidden{display:none}
+.selfie-frame-caption{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:#18372fee;color:#e9e4d5;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.selfie-result img{display:block;width:100%;height:auto}
+.selfie-note{font-size:13px;color:#5c6b61;min-height:52px;margin:12px 0 0}
+.selfie-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.selfie-actions button{min-height:44px;padding:11px 16px;font:10px var(--mono);letter-spacing:.06em;cursor:pointer;border:1px solid var(--ink)}
+.selfie-actions .selfie-primary{background:var(--marigold);color:var(--board);border-color:var(--marigold)}
+.selfie-actions .selfie-secondary{background:transparent;color:var(--ink)}
