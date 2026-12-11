@@ -15,9 +15,25 @@ export default function Friends() {
   const [treeReady, setTreeReady] = useState(false);
   useEffect(() => {
     const node = treeMount.current; if (!node) return;
-    const observer = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) { setTreeReady(true); observer.disconnect(); } }, { rootMargin: '300px 0px' });
+    let idleId = 0;
+    let timerId = 0;
+    const start = () => setTreeReady(true);
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      // Mount the heavy three.js tree (747 kB chunk + synchronous procedural
+      // generation) during browser idle time instead of mid-scroll, so phones
+      // don't jank exactly as the section enters the viewport. The timeout
+      // guarantees it still mounts on busy frames.
+      if (typeof window.requestIdleCallback === 'function') idleId = window.requestIdleCallback(start, { timeout: 2000 });
+      else timerId = window.setTimeout(start, 400);
+    }, { rootMargin: '300px 0px' });
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (idleId) window.cancelIdleCallback(idleId);
+      if (timerId) window.clearTimeout(timerId);
+    };
   }, []);
   useEffect(() => {
     const controller = new AbortController();
@@ -37,8 +53,8 @@ export default function Friends() {
   }, [query]);
   return (
     <section className="friends-section section-pad" id="friends" aria-labelledby="friends-title">
-      <div className="section-label"><span>04 / APNI GANG</span><span>30 dost · original roll call</span></div>
-      <div className="friends-heading"><div><p className="side-whisper">naam sunke hi scene yaad aata hai</p><h2 id="friends-title">Ek class.<br /><em>Saare yaar.</em></h2></div><p>Har dost ka apna page hai. Original tribute ke saath sirf public bio ki safe, self-written baat—private ya unclear profile se kuch guess nahi kiya.</p></div>
+      <div className="section-label"><span data-scramble>04 / APNI GANG</span><span>30 dost · original roll call</span></div>
+      <div className="friends-heading"><div><p className="side-whisper" data-scramble>naam sunke hi scene yaad aata hai</p><h2 id="friends-title"><span data-scramble>Ek class.</span><br /><em data-scramble>Saare yaar.</em></h2></div><p>Har dost ka apna page hai. Original tribute ke saath sirf public bio ki safe, self-written baat—private ya unclear profile se kuch guess nahi kiya.</p></div>
       <div ref={treeMount} className="friend-tree-mount">{treeReady && treeFriends.length ? <Suspense fallback={<div className="friend-tree-loading">Dosti ka 3D tree grow ho raha hai…</div>}><FriendTree friends={treeFriends} /></Suspense> : <div className="friend-tree-loading" aria-hidden="true">Ek trunk. Saare yaar.</div>}</div>
       <div className="friends-tools"><label className="search-control"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Kis dost ko dhoond rahe ho?" aria-label="Dost ka naam search karo" /></label><span>{loading ? 'DHOOND RAHA HOON…' : `${friends.length} apne log`}</span></div>
       {error && <p className="api-error">{error}</p>}

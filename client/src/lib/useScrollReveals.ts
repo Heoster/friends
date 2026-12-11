@@ -90,13 +90,15 @@ export function useScrollReveals() {
         if (tweens.has(element) || element.dataset.scrollBlockReady) return;
         element.dataset.scrollBlockReady = 'true';
         const direction = blockSequence++ % 2 === 0 ? -1 : 1;
-        const distance = () => window.matchMedia('(max-width: 640px)').matches ? 38 : 88;
+        // Paper-settle: content drops in with a slight tilt, like a page laid
+        // onto the table — calmer and more tactile than the old lateral slide.
+        const distance = () => window.matchMedia('(max-width: 640px)').matches ? 34 : 64;
         const siblingIndex = element.parentElement ? Array.from(element.parentElement.children).indexOf(element) : 0;
         const delay = element.matches('.archive-card,.friend-card') ? (siblingIndex % 3) * .075 : 0;
         const tween = gsap.fromTo(element,
-          { x: () => direction * distance(), autoAlpha: 0 },
+          { y: () => distance(), rotation: direction * .9, autoAlpha: 0 },
           {
-            x: 0, autoAlpha: 1, duration: .95, delay, ease: 'power3.out', overwrite: 'auto',
+            y: 0, rotation: 0, autoAlpha: 1, duration: .95, delay, ease: 'power3.out', overwrite: 'auto',
             onStart: () => gsap.set(element, { willChange: 'transform,opacity' }),
             onComplete: () => gsap.set(element, { willChange: 'auto' }),
             onReverseComplete: () => gsap.set(element, { willChange: 'auto' }),
