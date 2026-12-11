@@ -17,6 +17,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { getWind } from './wind';
 
 export type GodswoodQuality = 'full' | 'mobile';
+/** Rectangle of the snapshot (fractional source coords) that frames the tree. */
+export type TreeCrop = { x: number; y: number; w: number; h: number };
 
 type Options = {
   canvas: HTMLCanvasElement;
@@ -33,8 +35,9 @@ export type Godswood = {
   setRotationEnabled(enabled: boolean): void;
   /** Horizontal drag impulse (Observer), in radians-ish units. */
   addSpin(delta: number): void;
-  /** Render a fresh frame and return it as a PNG data URL (selfie backdrop). */
-  snapshot(): string | null;
+  /** Render a fresh frame; returns a PNG data URL plus the adaptive crop
+   *  that frames the tree for this device/orientation (selfie backdrop). */
+  snapshot(): { url: string; crop: TreeCrop } | null;
   dispose(): void;
 };
 
@@ -830,10 +833,50 @@ export function createGodswood(options: Options): Godswood | null {
         renderer.setPixelRatio(2);
         renderer.setSize(rect.width, rect.height, false);
         renderStatic();
+        // Project the tree's bounding box and crop to it (+8% padding),
+        // aspect-fitted in pixel space — the tree fills the selfie the same
+        // way on every device and orientation.
+        const bufferWidth = canvas.width;
+        const bufferHeight = canvas.height;
+        const corners: Array<[number, number, number]> = [
+          [-6.6, -.3, -5.4], [6.6, -.3, -5.4], [-6.6, -.3, 5.4], [6.6, -.3, 5.4],
+          [-6.6, 9.8, -5.4], [6.6, 9.8, -5.4], [-6.6, 9.8, 5.4], [6.6, 9.8, 5.4],
+        ];
+        let minX = 1; let maxX = 0; let minY = 1; let maxY = 0;
+        const point = new THREE.Vector3();
+        for (const [x, y, z] of corners) {
+          point.set(x, y, z).project(camera);
+          const fx = point.x * .5 + .5;
+          const fy = 1 - (point.y * .5 + .5);
+          if (fx < minX) minX = fx;
+          if (fx > maxX) maxX = fx;
+          if (fy < minY) minY = fy;
+          if (fy > maxY) maxY = fy;
+        }
+        let cropWidth = (maxX - minX) * 1.16;
+        let cropHeight = (maxY - minY) * 1.16;
+        const centerX = (minX + maxX) / 2;
+        const centerY = (minY + maxY) / 2;
+        const targetAspect = 16 / 10;
+        if (cropWidth * bufferWidth / (cropHeight * bufferHeight) > targetAspect) {
+          cropHeight = cropWidth * bufferWidth / (targetAspect * bufferHeight);
+        } else {
+          cropWidth = cropHeight * bufferHeight * targetAspect / bufferWidth;
+        }
+        if (cropWidth > 1 || cropHeight > 1) {
+          const scale = Math.max(cropWidth, cropHeight);
+          cropWidth /= scale;
+          cropHeight /= scale;
+        }
+        const cropX = Math.min(Math.max(centerX - cropWidth / 2, 0), 1 - cropWidth);
+        const cropY = Math.min(Math.max(centerY - cropHeight / 2, 0), 1 - cropHeight);
         const url = canvas.toDataURL('image/png');
         renderer.setPixelRatio(ratio);
         renderer.setSize(rect.width, rect.height, false);
-        return url;
+        if (![cropX, cropY, cropWidth, cropHeight].every(Number.isFinite)) {
+          return { url, crop: { x: 0, y: 0, w: 1, h: 1 } };
+        }
+        return { url, crop: { x: cropX, y: cropY, w: cropWidth, h: cropHeight } };
       } catch { return null; }
     },
     dispose() {

@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties } from 'react';
 import { lockPageScroll, unlockPageScroll } from '../lib/scrollLock';
+import type { TreeCrop } from '../lib/godswood';
 
-type Props = { getSnapshot: () => string | null; onClose: () => void };
+type TreeSnap = { url: string; crop: TreeCrop };
+type Props = { getSnapshot: () => TreeSnap | null; onClose: () => void };
 type Phase = 'loading' | 'live' | 'result' | 'error';
 type Source = 'camera' | 'photo';
 
-// Frame aspect of the preview (and of the exported PNG) plus how far the
-// snapshot is cropped into the tree — the full stage reads too small.
+// Exported frame aspect; the snapshot's adaptive crop already frames the
+// tree for the device, so no fixed zoom is needed here.
 const FRAME_ASPECT = 16 / 10;
-const TREE_ZOOM = 1.65;
 const OUT_WIDTH = 1280;
 
 // "Godswood selfie": the weirwood zoomed to fill the frame, with either the
@@ -19,7 +20,7 @@ export default function SelfieDialog({ getSnapshot, onClose }: Props) {
   const [phase, setPhase] = useState<Phase>('loading');
   const [source, setSource] = useState<Source>('camera');
   const [error, setError] = useState('');
-  const [treeUrl, setTreeUrl] = useState<string | null>(null);
+  const [treeSnap, setTreeSnap] = useState<TreeSnap | null>(null);
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -48,7 +49,7 @@ export default function SelfieDialog({ getSnapshot, onClose }: Props) {
   }, [onClose]);
 
   // One tree snapshot per open.
-  useEffect(() => { setTreeUrl(snapRef.current()); }, []);
+  useEffect(() => { setTreeSnap(snapRef.current()); }, []);
 
   // Camera (re-requested only when `attempt` bumps, i.e. Retry / WAPAS CAMERA).
   useEffect(() => {
@@ -107,7 +108,7 @@ export default function SelfieDialog({ getSnapshot, onClose }: Props) {
 
   const capture = async () => {
     const video = videoRef.current;
-    if (!treeUrl) return;
+    if (!treeSnap) return;
     if (source === 'camera' && (!video || !video.videoWidth)) {
       setError('Camera ka frame nahi aa raha — Retry dabao.');
       setPhase('error');
@@ -122,7 +123,7 @@ export default function SelfieDialog({ getSnapshot, onClose }: Props) {
     }
     try { await document.fonts.ready; } catch { /* font loading is optional */ }
     const tree = new Image();
-    tree.src = treeUrl;
+    tree.src = treeSnap.url;
     try { await tree.decode(); } catch { return; }
 
     const width = tree.naturalWidth || 1280;
@@ -142,23 +143,14 @@ export default function SelfieDialog({ getSnapshot, onClose }: Props) {
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, OUT_WIDTH, outHeight);
 
-    // …then the tree, cover-cropped to the frame and zoomed into the tree
-    // (matches the preview's object-fit + transform-origin exactly).
-    let coverWidth: number; let coverHeight: number; let coverX: number; let coverY: number;
-    if (width / height > FRAME_ASPECT) {
-      coverHeight = height; coverWidth = height * FRAME_ASPECT;
-      coverX = (width - coverWidth) / 2; coverY = 0;
-    } else {
-      coverWidth = width; coverHeight = width / FRAME_ASPECT;
-      coverX = 0; coverY = (height - coverHeight) / 2;
-    }
-    const anchorX = coverX + coverWidth * .46;
-    const anchorY = coverY + coverHeight * .53;
-    const cropWidth = coverWidth / TREE_ZOOM;
-    const cropHeight = coverHeight / TREE_ZOOM;
-    const cropX = anchorX - cropWidth * .46;
-    const cropY = anchorY - cropHeight * .53;
-    ctx.drawImage(tree, cropX, cropY, cropWidth, cropHeight, 0, 0, OUT_WIDTH, outHeight);
+    // …then the tree: the snapshot's adaptive crop already frames it for
+    // this device/orientation, so draw it straight into the export frame.
+    const crop = treeSnap.crop;
+    ctx.drawImage(
+      tree,
+      crop.x * width, crop.y * height, crop.w * width, crop.h * height,
+      0, 0, OUT_WIDTH, outHeight,
+    );
 
     // Bubble, bottom-right: live camera (mirrored) or the chosen old photo.
     const radius = outHeight * .18;
@@ -242,7 +234,7 @@ export default function SelfieDialog({ getSnapshot, onClose }: Props) {
       {phase === 'result'
         ? <div className="selfie-frame selfie-result"><img src={resultUrl} alt="Aapki Godswood selfie" /></div>
         : <div className="selfie-frame">
-            {treeUrl && <img className="selfie-tree" src={treeUrl} alt="" />}
+            {treeSnap && <div className="selfie-tree-clip" style={{ '--tree-w': `${100 / treeSnap.crop.w}%`, '--tree-h': `${100 / treeSnap.crop.h}%`, '--tree-x': `${-treeSnap.crop.x / treeSnap.crop.w * 100}%`, '--tree-y': `${-treeSnap.crop.y / treeSnap.crop.h * 100}%` } as CSSProperties}><img src={treeSnap.url} alt="" /></div>}
             {source === 'camera'
               ? <video ref={videoRef} className={phase === 'live' ? 'selfie-cam' : 'selfie-cam is-hidden'} autoPlay muted playsInline aria-label="Camera preview" />
               : photoUrl && <img className="selfie-cam selfie-cam-photo" src={photoUrl} alt="Chuni hui purani photo" />}
@@ -255,7 +247,7 @@ export default function SelfieDialog({ getSnapshot, onClose }: Props) {
         {phase === 'result' && <>
           <button type="button" className="selfie-primary" onClick={download}>Download <span aria-hidden="true">↓</span></button>
           <button type="button" className="selfie-secondary" onClick={() => void share()}>Share <span aria-hidden="true">↗</span></button>
-          <button type="button" className="selfie-secondary" onClick={() => { setResultUrl(''); setTreeUrl(snapRef.current()); setPhase('live'); }}>Retake</button>
+          <button type="button" className="selfie-secondary" onClick={() => { setResultUrl(''); setTreeSnap(snapRef.current()); setPhase('live'); }}>Retake</button>
         </>}
         {phase === 'error' && <button type="button" className="selfie-primary" onClick={retry}>Retry</button>}
         {phase !== 'result' && showPhotoButton && <button type="button" className="selfie-secondary" onClick={() => photoRef.current?.click()}>Purani photo <span aria-hidden="true">📁</span></button>}
