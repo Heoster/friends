@@ -1,0 +1,1068 @@
+{
+  "language": "hi-Latn-IN",
+  "reviewMethod": "De-duplicated archive of 59 unique school-memory photos. Captions describe visible content; identities are assigned only where an original linked friend page named the image.",
+  "images": [
+    {
+      "id": "mem-001",
+      "index": 1,
+      "src": "/media/memories/class-ka-full-frame.webp",
+      "label": "Memories1",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/memories/memories1.jpg",
+      "title": "Class ka full frame",
+      "caption": "Oye, ek photo mein poori class fit karne ki koshish—peeche wali row bhi aa gayi.",
+      "alt": "Classroom mein group ke roop mein khade kai students; aage desks aur peeche classroom dikh raha hai.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 1080,
+      "height": 810
+    },
+    {
+      "id": "mem-002",
+      "index": 2,
+      "src": "/media/memories/desk-ke-aas-paas-squad.webp",
+      "label": "Memories2",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/memories/memories2.jpg",
+      "title": "Desk ke aas-paas squad",
+      "caption": "Yeh wali dekho—sab bench ke paas jama, camera ko full attention.",
+      "alt": "Classroom ke andar desk ke ird-gird pose karte hue kai students.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 750,
+      "height": 562
+    },
+    {
+      "id": "mem-003",
+      "index": 3,
+      "src": "/media/memories/front-camera-full-gang.webp",
+      "label": "Memories3",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/memories/memories3.jpg",
+      "title": "Front camera, full gang",
+      "caption": "Selfie ka rule simple tha: jitne yaar frame mein aa jaayein, utna better.",
+      "alt": "Blue checked school shirts pehne classmates ka close group selfie.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 1015,
+      "height": 571
+    },
+    {
+      "id": "mem-004",
+      "index": 4,
+      "src": "/media/memories/teen-yaar-uniform-on.webp",
+      "label": "Memories4",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/memories/memories4.jpg",
+      "title": "Teen yaar, uniform on",
+      "caption": "Bas pose set, uniform set, aur school ke baad wali photo ready.",
+      "alt": "School uniform mein saath khade teen classmates.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "id": "mem-005",
+      "index": 5,
+      "src": "/media/memories/classroom-ka-close-up.webp",
+      "label": "Memories5",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/memories/memories5.jpg",
+      "title": "Classroom ka close-up",
+      "caption": "In dono ka classroom wala pose—fan upar, bench side mein, full school vibe.",
+      "alt": "Classroom mein desk ke paas baithe do classmates ka vertical photo.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "id": "mem-007",
+      "index": 6,
+      "src": "/media/memories/bench-par-do-dost.webp",
+      "label": "Gallery2",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/school/gallery2.jpg",
+      "title": "Bench par do dost",
+      "caption": "Yeh photo seedha us din ki yaad dilati hai jab class khatam hone ke baad bhi koi uthta nahi tha.",
+      "alt": "Blue checked shirts mein do classmates classroom desk ke paas baithe hue.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "mem-008",
+      "index": 7,
+      "src": "/media/memories/last-bench-energy.webp",
+      "label": "Gallery7",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/school/gallery7.jpg",
+      "title": "Last-bench energy",
+      "caption": "Group shot mein sab alag pose, par uniform same—classroom ka asli roll call.",
+      "alt": "Classroom mein blue checked uniform pehne paanch classmates ek saath pose karte hue.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "mem-010",
+      "index": 8,
+      "src": "/media/memories/sare-yaar-ka-logo.webp",
+      "label": "Logo",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/Logo.PNG",
+      "title": "SARE YAAR ka logo",
+      "caption": "Naam hi kaafi hai, dosto. Dil ke andar saare yaar.",
+      "alt": "Laal background par dil ke shape ke andar peele script mein “Sare Yaar” likha logo.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "mem-014",
+      "index": 9,
+      "src": "/media/memories/window-side-group.webp",
+      "label": "9G",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/9g.jpg",
+      "title": "Window-side group",
+      "caption": "Window ki light, uniform aur doston ka group—simple school-day click.",
+      "alt": "Classroom ki khidki ke paas red aur blue tracksuits mein students ka group.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "id": "mem-015",
+      "index": 10,
+      "src": "/media/memories/tracksuit-gang-8g.webp",
+      "label": "8G",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/8g.jpg",
+      "title": "Tracksuit gang, 8G",
+      "caption": "Matchy-matchy tracksuits aur serious poses—yaar, photo toh banti thi.",
+      "alt": "School ke andar matching red aur navy tracksuits mein classmates pose karte hue.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "id": "mem-016",
+      "index": 11,
+      "src": "/media/memories/track-jacket-roll-call.webp",
+      "label": "7G",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/7g.jpg",
+      "title": "Track jacket roll call",
+      "caption": "Sab camera ki taraf; lagta hai kisi ne bola, “ek proper group photo lete hain”.",
+      "alt": "Classroom mein red aur navy track jackets pehne students ka group photo.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1167,
+      "height": 1280
+    },
+    {
+      "id": "mem-017",
+      "index": 12,
+      "src": "/media/memories/checked-shirt-classroom-crew.webp",
+      "label": "6G",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/6g.jpg",
+      "title": "Checked-shirt classroom crew",
+      "caption": "Desk ke paas baith ke bhi group photo miss nahi hota tha.",
+      "alt": "Classroom mein blue checked shirts pehne classmates desk ke paas baithe hue.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "id": "mem-018",
+      "index": 13,
+      "src": "/media/memories/purane-album-ka-group.webp",
+      "label": "Sd 673Db7464D01E",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673db7464d01e.jpg?no_cache=1733831618",
+      "title": "Purane album ka group",
+      "caption": "SimDif wale album se mila yeh classroom group—ek hi jagah, kitne saare chehre.",
+      "alt": "Classroom mein checked school uniforms pehne students ka group; saamne desk nazar aa raha hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": "mem-019",
+      "index": 14,
+      "src": "/media/memories/teen-dost-desk-ke-paas.webp",
+      "label": "Sd 673B562A40Fd8",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/public/sd_673b562a40fd8.jpg?no_cache=1731942029",
+      "title": "Teen dost, desk ke paas",
+      "caption": "Yeh trio waala frame—koi camera ko dekh raha hai, koi apni hi masti mein.",
+      "alt": "Classroom mein desk ke paas baithe teen classmates.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": "mem-020",
+      "index": 15,
+      "src": "/media/memories/school-ke-baad-wali-trio.webp",
+      "label": "Sd 675828882Bd11",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_675828882bd11.jpg?no_cache=1733834411",
+      "title": "School ke baad wali trio",
+      "caption": "Red track jackets mein teen dost—simple pose, solid yaad.",
+      "alt": "School corridor/classroom mein red aur navy jackets pehne teen students pose karte hue.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "id": "mem-021",
+      "index": 16,
+      "src": "/media/memories/ek-chhota-sa-selfie.webp",
+      "label": "Sd 673B63D9112Cb",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673b63d9112cb.jpg?no_cache=1731949060",
+      "title": "Ek chhota sa selfie",
+      "caption": "Camera paas aaya, dost paas aaye, aur photo ban gayi.",
+      "alt": "Teen classmates ka close selfie; school ID lanyard aur checked shirts dikhte hain.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 250,
+      "height": 187
+    },
+    {
+      "id": "mem-022",
+      "index": 17,
+      "src": "/media/memories/classroom-selfie-gang.webp",
+      "label": "Sd 673Db927C50C7",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673db927c50c7.jpg?no_cache=1732101961",
+      "title": "Classroom selfie gang",
+      "caption": "Back row bhi frame mein aa gayi—yeh hi toh group photo ka asli challenge tha.",
+      "alt": "Classroom mein kai classmates ka selfie, kuch students peeche desk par baithe hue.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 250,
+      "height": 187
+    },
+    {
+      "id": "mem-024",
+      "index": 18,
+      "src": "/media/memories/mall-wali-solo-photo.webp",
+      "label": "H3",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/H3.jpg",
+      "title": "Mall wali solo photo",
+      "caption": "School uniform se break, mall ke andar ek solo pose—bas archive mein mil gayi.",
+      "alt": "Shopping mall ke andar ek student casual kapdon mein khada pose kar raha hai.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "mem-025",
+      "index": 19,
+      "src": "/media/memories/h4-matching-jackets.webp",
+      "label": "H4",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/H4.jpg",
+      "title": "H4 — matching jackets",
+      "caption": "Teen yaar red-blue jackets mein—yeh outfit group photo mein ekdum standout karta hai.",
+      "alt": "School ke andar matching red aur navy jackets mein teen classmates khade hain.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "mem-026",
+      "index": 20,
+      "src": "/media/memories/mirror-portrait-black-and-white.webp",
+      "label": "Sd 673D8C617F8Cf",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673d8c617f8cf.jpg?no_cache=1733832584",
+      "title": "Mirror portrait, black & white",
+      "caption": "Thoda dramatic edit, par camera wala confidence full original.",
+      "alt": "Black-and-white mirror selfie mein ek student apne phone se photo le raha hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 1079
+    },
+    {
+      "id": "mem-027",
+      "index": 21,
+      "src": "/media/memories/blue-sky-dark-shirt.webp",
+      "label": "Sd 673C0E0E3Eac1",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673c0e0e3eac1.jpg?no_cache=1733914598",
+      "title": "Blue sky, dark shirt",
+      "caption": "Background seedha aasman, pose seedha camera ke liye—yaar, clean shot.",
+      "alt": "Outdoor portrait mein dark shirt pehne ek student khula aasman peeche lekar khada hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 899
+    },
+    {
+      "id": "mem-028",
+      "index": 22,
+      "src": "/media/memories/mall-frame-again.webp",
+      "label": "Sd 673C0Ede951De",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673c0ede951de.jpg?no_cache=1733832532",
+      "title": "Mall frame, again",
+      "caption": "Yeh same mall wali memory ka dusra copy hai—purani gallery ne ise bhi sambhala.",
+      "alt": "Shopping mall ke andar casual kapdon mein pose karta ek student; colorful ceiling aur storefronts dikhte hain.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 908
+    },
+    {
+      "id": "mem-029",
+      "index": 23,
+      "src": "/media/memories/class-ke-andar-solo.webp",
+      "label": "Sd 6745Ec9F80Eb8",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_6745ec9f80eb8.jpg?no_cache=1733831861",
+      "title": "Class ke andar solo",
+      "caption": "Desk, classmates, aur ek seedha camera-facing portrait.",
+      "alt": "Classroom ke andar plaid shirt pehne ek student khada hai; peeche classmates baithe hain.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 1122
+    },
+    {
+      "id": "mem-031",
+      "index": 24,
+      "src": "/media/memories/h-red-jacket-wali-seat.webp",
+      "label": "H",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/H.jpg",
+      "title": "H — red jacket wali seat",
+      "caption": "Yeh frame school ki seat aur red jacket ke saath; ek dost foreground mein.",
+      "alt": "Classroom mein red aur navy jacket pehne ek student desk ke paas baitha hai.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "mem-033",
+      "index": 25,
+      "src": "/media/memories/h12-birthday-circle.webp",
+      "label": "H12",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/H12.jpg",
+      "title": "H12 — birthday circle",
+      "caption": "Cake ke aas-paas sab jama—yeh wali photo dekh ke celebration yaad aata hai.",
+      "alt": "Classmates floor par cake aur candles ke paas group mein baithe hue.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 720,
+      "height": 933
+    },
+    {
+      "id": "mem-034",
+      "index": 26,
+      "src": "/media/memories/h2-solo-portrait.webp",
+      "label": "H2",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/H2.jpg",
+      "title": "H2 — solo portrait",
+      "caption": "Red-blue jacket, seedha stance, school backdrop—ek proper portrait moment.",
+      "alt": "School classroom mein red aur navy track jacket pehne ek student khada hai.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "mem-036",
+      "index": 27,
+      "src": "/media/memories/h13-corridor-walk.webp",
+      "label": "H13",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/H13.jpg",
+      "title": "H13 — corridor walk",
+      "caption": "Corridor ke end par ek solo frame—thoda movie-scene jaisa lagta hai.",
+      "alt": "School corridor mein dark outfit pehne ek student doorway ke paas khada hai.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1291,
+      "height": 1600
+    },
+    {
+      "id": "mem-037",
+      "index": 28,
+      "src": "/media/memories/h10-saamne-se-selfie.webp",
+      "label": "H10",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/H10.jpg",
+      "title": "H10 — saamne se selfie",
+      "caption": "Camera pakadne wala bhi frame mein, baaki dost bhi—team effort.",
+      "alt": "Classmates ka close selfie, peeche classroom mein aur students dikhte hain.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "mem-039",
+      "index": 29,
+      "src": "/media/memories/h11-do-yaar-blue-red.webp",
+      "label": "H11",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/H11.jpg",
+      "title": "H11 — do yaar, blue-red",
+      "caption": "Matching jackets, side-by-side pose—bas itna hi chahiye tha us din.",
+      "alt": "School corridor mein red aur navy jackets pehne do classmates saath khade hain.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "id": "mem-040",
+      "index": 30,
+      "src": "/media/memories/portrait-poster-edit.webp",
+      "label": "Sd 673Dbb5B80450",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/public/sd_673dbb5b80450.png?no_cache=1732102520",
+      "title": "Portrait poster edit",
+      "caption": "Yeh original classroom photo se alag, high-contrast poster style portrait hai.",
+      "alt": "Black-and-white, high-contrast edited portrait of a student on a light background.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 789,
+      "height": 960
+    },
+    {
+      "id": "mem-041",
+      "index": 31,
+      "src": "/media/memories/black-and-white-shades.webp",
+      "label": "Sd 673D8F920Fb97",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/public/sd_673d8f920fb97.jpg?no_cache=1732091342",
+      "title": "Black-and-white shades",
+      "caption": "Sunglasses, monochrome, aur full pose—yeh toh profile-picture material hai.",
+      "alt": "Black-and-white portrait mein sunglasses pehne ek smiling student.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 691,
+      "height": 960
+    },
+    {
+      "id": "mem-042",
+      "index": 32,
+      "src": "/media/memories/bench-side-portrait.webp",
+      "label": "Sd 673B56Ae3F883",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673b56ae3f883.jpg?no_cache=1733831884",
+      "title": "Bench-side portrait",
+      "caption": "Ek dost desk par, ek dost camera ke saamne—classroom ka candid frame.",
+      "alt": "Blue checked shirt pehne ek student classroom desk ke paas baitha hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 400,
+      "height": 481
+    },
+    {
+      "id": "mem-043",
+      "index": 33,
+      "src": "/media/memories/bahar-baitha-yaar.webp",
+      "label": "Sd 673Cb450C58C1",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/public/sd_673cb450c58c1.jpg?no_cache=1732035187",
+      "title": "Bahar baitha yaar",
+      "caption": "School walls ke bahar, ek break-time pose—simple aur bilkul candid.",
+      "alt": "Blue shirt pehne ek student bahar low seat par baitha hua.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 720,
+      "height": 960
+    },
+    {
+      "id": "mem-046",
+      "index": 34,
+      "src": "/media/memories/b3-class-portrait.webp",
+      "label": "B3",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/B3.jpg",
+      "title": "B3 — class portrait",
+      "caption": "Classroom ke andar ek dost aur uske peeche classmates—seedha school memory.",
+      "alt": "Classroom mein checked uniform pehne ek student camera ki taraf dekh raha hai; peeche aur students hain.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 360,
+      "height": 640
+    },
+    {
+      "id": "mem-047",
+      "index": 35,
+      "src": "/media/memories/b4-checked-shirt-team.webp",
+      "label": "B4",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/B4.jpg",
+      "title": "B4 — checked-shirt team",
+      "caption": "Blue checks, close group, full class wali energy.",
+      "alt": "Classroom mein blue checked shirts mein classmates ka group photo.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "mem-048",
+      "index": 36,
+      "src": "/media/memories/b5-close-selfie.webp",
+      "label": "B5",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/B5.jpg",
+      "title": "B5 — close selfie",
+      "caption": "Yeh close selfie wali gang—camera itna paas ki sab chehre aa gaye.",
+      "alt": "School uniforms mein classmates ka close selfie.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "mem-049",
+      "index": 37,
+      "src": "/media/memories/b7-red-tracksuit-trio.webp",
+      "label": "B7",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/B7.jpg",
+      "title": "B7 — red tracksuit trio",
+      "caption": "Three friends, matching jackets, aur woh “jaldi photo le” wala pose.",
+      "alt": "School ke andar red aur navy tracksuits mein teen students pose karte hue.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "mem-050",
+      "index": 38,
+      "src": "/media/memories/b8-selfie-variation.webp",
+      "label": "B8",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/B8.jpg",
+      "title": "B8 — selfie variation",
+      "caption": "Same selfie moment ka alternate save—har copy ka apna source label.",
+      "alt": "School uniform mein classmates ka close selfie; students camera ke paas khade hain.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "mem-052",
+      "index": 39,
+      "src": "/media/memories/b10-blue-checks-group.webp",
+      "label": "B10",
+      "collection": "SARE YAAR · GitHub Pages",
+      "sourceUrl": "https://heoster.github.io/SARE-YAAR/B10.jpg",
+      "title": "B10 — blue-checks group",
+      "caption": "Checks wali shirt aur group photo—yeh uniform poori archive mein repeat hoti hai.",
+      "alt": "Classroom mein blue checked uniforms pehne classmates ka group selfie.",
+      "tags": [
+        "SARE YAAR",
+        "school days",
+        "yaari"
+      ],
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "mem-056",
+      "index": 41,
+      "src": "/media/memories/tracksuit-classroom-group.webp",
+      "label": "Sd 67582Bda9Da2B",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_67582bda9da2b.jpg?no_cache=1733914677",
+      "title": "Tracksuit classroom group",
+      "caption": "Red-blue jacket gang ka ek aur saved classroom shot.",
+      "alt": "Classroom mein red aur navy tracksuits pehne students ka group.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 954
+    },
+    {
+      "id": "mem-057",
+      "index": 42,
+      "src": "/media/memories/outdoor-portrait-with-cycle.webp",
+      "label": "Sd 6745Ea9E99846",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_6745ea9e99846.jpg?no_cache=1733914705",
+      "title": "Outdoor portrait with cycle",
+      "caption": "Background mein cycle dikh rahi hai, aur yaar seedha camera ke saamne pose mein.",
+      "alt": "Outdoor portrait mein ek student khada hai; side mein cycle aur hari jagah dikh rahi hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 866
+    },
+    {
+      "id": "mem-058",
+      "index": 43,
+      "src": "/media/memories/terrace-side-solo.webp",
+      "label": "Sd 673B5Ab504520",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673b5ab504520.jpg?no_cache=1731946695",
+      "title": "Terrace-side solo",
+      "caption": "Chhat ya courtyard ke paas ek solo pose—thoda attitude, thoda casual.",
+      "alt": "Outdoor rooftop/courtyard par casual shirt aur jeans pehne ek student khada hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 400,
+      "height": 533
+    },
+    {
+      "id": "mem-059",
+      "index": 44,
+      "src": "/media/memories/tree-shade-portrait.webp",
+      "label": "Sd 673C098Bca72D",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673c098bca72d.jpg?no_cache=1732088070",
+      "title": "Tree-shade portrait",
+      "caption": "Ped ki chhaon mein ek quiet frame—bas dhoop aur thodi si pause.",
+      "alt": "Bahar railing aur ped ke paas light T-shirt pehne ek student khada hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "mem-060",
+      "index": 45,
+      "src": "/media/memories/blue-shirt-selfie.webp",
+      "label": "Sd 673D8Bc403F0D",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673d8bc403f0d.jpg?no_cache=1732099304",
+      "title": "Blue-shirt selfie",
+      "caption": "Simple selfie, no filter story—sirf ek dost aur camera.",
+      "alt": "Blue T-shirt pehne ek student ka close selfie portrait.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 977
+    },
+    {
+      "id": "mem-061",
+      "index": 46,
+      "src": "/media/memories/smile-black-and-white.webp",
+      "label": "Sd 673D8E2B20718",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673d8e2b20718.jpg?no_cache=1732090970",
+      "title": "Smile, black & white",
+      "caption": "Smile wali monochrome copy—old album ne ise do baar save kiya tha.",
+      "alt": "Black-and-white close portrait mein sunglasses pehne ek smiling student.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 400,
+      "height": 508
+    },
+    {
+      "id": "mem-062",
+      "index": 47,
+      "src": "/media/memories/shades-portrait-repeat.webp",
+      "label": "Sd 673D8F920Fb97",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673d8f920fb97.jpg?no_cache=1732091342",
+      "title": "Shades portrait, repeat",
+      "caption": "Same sunglasses portrait ka second copy; visual duplicate ko metadata mein mark kiya.",
+      "alt": "Black-and-white portrait mein sunglasses pehne student ka close-up.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 400,
+      "height": 555
+    },
+    {
+      "id": "mem-063",
+      "index": 48,
+      "src": "/media/memories/open-ground-portrait.webp",
+      "label": "Sd 6745Eb9C6E156",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_6745eb9c6e156.jpg?no_cache=1733914724",
+      "title": "Open-ground portrait",
+      "caption": "Green background mein blue tee—school gallery se bahar ka ek halka sa moment.",
+      "alt": "Khuli hari jagah mein blue T-shirt pehne ek student ka vertical portrait.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 1140
+    },
+    {
+      "id": "mem-064",
+      "index": 49,
+      "src": "/media/memories/brick-wall-portrait.webp",
+      "label": "Sd 673C6E7896987",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673c6e7896987.jpg?no_cache=1732034881",
+      "title": "Brick-wall portrait",
+      "caption": "Brick wall ke paas full-length pose—photo ka frame vertical hai, yaad seedhi.",
+      "alt": "Brick wall ke saamne casual jacket aur jeans mein ek student khada hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 250,
+      "height": 415
+    },
+    {
+      "id": "mem-065",
+      "index": 50,
+      "src": "/media/memories/field-portrait-wider-crop.webp",
+      "label": "Sd 673Cb43146162",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673cb43146162.jpg?no_cache=1732098227",
+      "title": "Field portrait, wider crop",
+      "caption": "Same blue-shirt outdoor portrait ka wide crop—background zyada dikh raha hai.",
+      "alt": "Outdoor portrait mein blue T-shirt pehne ek student; peeche hari field hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 250,
+      "height": 541
+    },
+    {
+      "id": "mem-066",
+      "index": 51,
+      "src": "/media/memories/seated-courtyard-frame.webp",
+      "label": "Sd 673Cb450C58C1",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_673cb450c58c1.jpg?no_cache=1732035187",
+      "title": "Seated courtyard frame",
+      "caption": "Kuch na karte hue baithna bhi memory ban jaata hai, yaar.",
+      "alt": "Courtyard mein low round seat par baitha ek student; brick wall aur plants paas mein hain.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 250,
+      "height": 333
+    },
+    {
+      "id": "mem-067",
+      "index": 52,
+      "src": "/media/memories/brick-side-plaid-pose.webp",
+      "label": "Sd 6745Ecfe17278",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_6745ecfe17278.jpg?no_cache=1732639508",
+      "title": "Brick-side plaid pose",
+      "caption": "Checked shirt, brick backdrop, aur side glance—bilkul candid profile frame.",
+      "alt": "Brick wall ke paas plaid shirt pehne ek student side mein dekhte hue khada hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 250,
+      "height": 312
+    },
+    {
+      "id": "mem-068",
+      "index": 53,
+      "src": "/media/memories/striped-polo-pose.webp",
+      "label": "Sd 6745Ed10589E8",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_6745ed10589e8.jpg?no_cache=1732639533",
+      "title": "Striped-polo pose",
+      "caption": "Courtyard mein striped polo wala pose—seedha sa school ke baad ka click.",
+      "alt": "Outdoor paved area mein striped polo aur dark pants pehne ek student khada hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 250,
+      "height": 250
+    },
+    {
+      "id": "mem-069",
+      "index": 54,
+      "src": "/media/memories/garden-full-length.webp",
+      "label": "Sd 6745Ed29Cc5C6",
+      "collection": "Earlier photo album",
+      "sourceUrl": "https://2024wallepals.simdif.com/images/th/sd_6745ed29cc5c6.jpg?no_cache=1732639559",
+      "title": "Garden full-length",
+      "caption": "Greenery ke beech ek solo photo—old gallery se ek aur random gem.",
+      "alt": "Garden/yard mein light shirt aur blue pants pehne ek student khada hai.",
+      "tags": [
+        "Earlier photo album",
+        "school days",
+        "yaari"
+      ],
+      "width": 250,
+      "height": 333
+    },
+    {
+      "id": "mem-083",
+      "index": 55,
+      "src": "/media/memories/gallery36-candid-class-moment.webp",
+      "label": "Gallery36",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/school/gallery36.jpg",
+      "title": "Gallery36 — candid class moment",
+      "caption": "Ek dost ka candid pose aur peeche class ki full movement—nice catch.",
+      "alt": "Classroom mein plaid uniform pehne ek student haath se gesture kar raha hai; peeche classmates hain.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 360,
+      "height": 640
+    },
+    {
+      "id": "mem-093",
+      "index": 56,
+      "src": "/media/memories/gallery14-classroom-solo.webp",
+      "label": "Gallery14",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/school/gallery14.jpg",
+      "title": "Gallery14 — classroom solo",
+      "caption": "Ek dost classroom ke beech—desks khali, photo moment full.",
+      "alt": "Classroom mein ek student khada hai; khaali desks aur fans background mein dikhte hain.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "id": "mem-098",
+      "index": 57,
+      "src": "/media/memories/gallery19-student-at-desk.webp",
+      "label": "Gallery19",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/school/gallery19.jpg",
+      "title": "Gallery19 — student at desk",
+      "caption": "Ek portrait, desk ke paas—face clear, background mein class.",
+      "alt": "Classroom mein checked shirt pehne ek student desk ke paas khada/baitha hai.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 360,
+      "height": 640
+    },
+    {
+      "id": "mem-111",
+      "index": 58,
+      "src": "/media/memories/harsh-school-profile-photo.webp",
+      "label": "Harsh",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/friends/harsh.png",
+      "title": "Harsh — school profile photo",
+      "caption": "Original Harsh page par yahi photo thi; isliye naam source page se liya, face se guess nahi kiya.",
+      "alt": "Harsh ke original public page par dikhayi gayi red aur navy sports jacket mein school portrait.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 864,
+      "height": 1184
+    },
+    {
+      "id": "mem-114",
+      "index": 59,
+      "src": "/media/memories/lakshay-white-shirt-portrait.webp",
+      "label": "Lakshay",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/friends/lakshay.jpg",
+      "title": "Lakshay — white-shirt portrait",
+      "caption": "Lakshay ke page se linked ek solo photo—old site ke archive se seedha.",
+      "alt": "Lakshay ke original public friend-page se linked white-shirt portrait, indoor setting mein.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "id": "mem-117",
+      "index": 60,
+      "src": "/media/memories/mudashir-red-jersey-frame.webp",
+      "label": "Mudashir",
+      "collection": "Walle Pals · 2024",
+      "sourceUrl": "https://2024wallepals.netlify.app/assets/friends/mudashir.jpg",
+      "title": "Mudashir — red jersey frame",
+      "caption": "Mudashir page se linked jersey portrait—photo rotated thi, metadata mein seedha note kiya.",
+      "alt": "Mudashir ke original public page se linked red-and-black football jersey mein portrait; original image orientation sideways thi.",
+      "tags": [
+        "Walle Pals",
+        "school days",
+        "yaari"
+      ],
+      "width": 1600,
+      "height": 720
+    }
+  ]
+}
