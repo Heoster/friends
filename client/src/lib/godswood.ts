@@ -33,6 +33,8 @@ export type Godswood = {
   setRotationEnabled(enabled: boolean): void;
   /** Horizontal drag impulse (Observer), in radians-ish units. */
   addSpin(delta: number): void;
+  /** Render a fresh frame and return it as a PNG data URL (selfie backdrop). */
+  snapshot(): string | null;
   dispose(): void;
 };
 
@@ -817,6 +819,14 @@ export function createGodswood(options: Options): Godswood | null {
       if (!motionEnabled) renderStatic();
     },
     addSpin(delta) { spinOffset += delta; },
+    snapshot() {
+      try {
+        // Render + read synchronously: the drawing buffer is still valid
+        // within this task even without preserveDrawingBuffer.
+        renderStatic();
+        return canvas.toDataURL('image/png');
+      } catch { return null; }
+    },
     dispose() {
       if (raf) cancelAnimationFrame(raf); raf = 0;
       resizeObserver.disconnect();

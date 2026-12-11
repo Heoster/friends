@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { Friend } from '../types';
 import { createGodswood, type Godswood } from '../lib/godswood';
 import { playSfx } from '../lib/sfx';
+import SelfieDialog from './SelfieDialog';
 
 type Props = { friends: Friend[]; quality: 'full' | 'mobile' };
 
@@ -20,6 +21,7 @@ export default function FriendTree({ friends, quality }: Props) {
   rotationRef.current = rotationEnabled;
   const [activeFriendIndex, setActiveFriendIndex] = useState(0);
   friendIndexRef.current = activeFriendIndex;
+  const [selfieOpen, setSelfieOpen] = useState(false);
   const activeFriend = friends[activeFriendIndex] || friends[0];
 
   useEffect(() => {
@@ -132,7 +134,7 @@ export default function FriendTree({ friends, quality }: Props) {
     <section className="friend-tree-scroll" id="friend-tree" ref={section} aria-labelledby="friend-tree-title">
     <div className="friend-tree-stage">
       <canvas ref={canvas} className="friend-tree-webgl" aria-hidden="true" />
-      <div className="friend-tree-header"><span>SAKURA FORM · RED HEART-TREE LEAVES</span><div className="friend-tree-controls"><span>SCROLL TO ROTATE · MEET THE GANG</span><button type="button" className="friend-tree-motion-toggle" aria-pressed={rotationEnabled} onClick={() => { playSfx('tap'); setRotationEnabled(value => !value); }}>{rotationEnabled ? 'PAUSE ROTATION' : 'START ROTATION'}</button></div></div>
+      <div className="friend-tree-header"><span>SAKURA FORM · RED HEART-TREE LEAVES</span><div className="friend-tree-controls"><span>SCROLL TO ROTATE · MEET THE GANG</span><button type="button" className="friend-tree-motion-toggle" onClick={() => { playSfx('tap'); setSelfieOpen(true); }}>SELFIE LO</button><button type="button" className="friend-tree-motion-toggle" aria-pressed={rotationEnabled} onClick={() => { playSfx('tap'); setRotationEnabled(value => !value); }}>{rotationEnabled ? 'PAUSE ROTATION' : 'START ROTATION'}</button></div></div>
       {activeFriend && <div key={activeFriend.slug} className="friend-tree-friend-card" aria-live="polite">
         <div className="friend-tree-friend-meta"><span>YAAR {String(activeFriendIndex + 1).padStart(2, '0')} / {String(friends.length).padStart(2, '0')}</span><span>AUTO · SCROLL</span></div>
         <h4 data-scramble>{activeFriend.name}</h4>
@@ -143,5 +145,6 @@ export default function FriendTree({ friends, quality }: Props) {
       <div className="tree-webgl-fallback-message">WebGL is unavailable here—friend names are still below.</div>
     </div>
     </section>
+    {selfieOpen && <SelfieDialog getSnapshot={() => sceneRef.current?.snapshot() ?? null} onClose={() => setSelfieOpen(false)} />}
   </>;
 }
