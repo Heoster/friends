@@ -821,10 +821,18 @@ export function createGodswood(options: Options): Godswood | null {
     addSpin(delta) { spinOffset += delta; },
     snapshot() {
       try {
-        // Render + read synchronously: the drawing buffer is still valid
-        // within this task even without preserveDrawingBuffer.
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return null;
+        // Render one frame at 2× for a crisp share image — drawing buffer
+        // only (updateStyle stays false), then restore the live ratio.
+        const ratio = renderer.getPixelRatio();
+        renderer.setPixelRatio(2);
+        renderer.setSize(rect.width, rect.height, false);
         renderStatic();
-        return canvas.toDataURL('image/png');
+        const url = canvas.toDataURL('image/png');
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(rect.width, rect.height, false);
+        return url;
       } catch { return null; }
     },
     dispose() {
