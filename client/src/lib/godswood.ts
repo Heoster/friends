@@ -673,7 +673,9 @@ export function createGodswood(options: Options): Godswood | null {
   // Mist: objects dissolve into the page's own paper colour with distance.
   scene.fog = new THREE.Fog(0xe7e0d1, mobile ? 21 : 25, mobile ? 46 : 58);
   const camera = new THREE.PerspectiveCamera(42, 1, .1, 110);
-  camera.position.set(0, 4.9, mobile ? 24.5 : 22.5);
+  // Phone: pull the camera in and tighten the FOV — the stage is narrow and
+  // portrait, so the old far/wide framing made the tree read tiny.
+  camera.position.set(0, 4.9, mobile ? 19 : 22.5);
 
   const hemi = new THREE.HemisphereLight(0xc9d2c1, 0x252d27, 1.3); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffd8c0, 3.1); sun.position.set(-5, 10, 7); scene.add(sun);
@@ -734,9 +736,8 @@ export function createGodswood(options: Options): Godswood | null {
     if (!rect.width || !rect.height) return;
     renderer.setSize(rect.width, rect.height, false);
     camera.aspect = rect.width / rect.height;
-    camera.fov = mobile ? 48 : 42;
+    camera.fov = mobile ? 44 : 42;
     camera.updateProjectionMatrix();
-    treeRig.scale.setScalar(mobile ? .9 : 1);
   };
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);

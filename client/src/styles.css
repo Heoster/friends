@@ -462,6 +462,13 @@ button:not(:disabled):active{transform:translate(var(--mx,0px),var(--my,0px)) sc
   .archive-card h3,.friend-card h3{animation:none}
 }
 
+/* ——— Friend navigation arrows on the main tree stage (wrap around; the
+   click scrolls to that friend's slice so scroll stays the source of truth). ——— */
+.friend-tree-step{position:absolute;z-index:5;top:50%;left:14px;right:14px;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
+.friend-tree-step button{pointer-events:auto;width:46px;height:46px;padding:0 0 5px;border-radius:50%;border:1px solid #596b4a70;background:#f5f0e4e8;color:#26392c;font:600 30px/1 var(--serif);cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 6px 18px #28352524;display:grid;place-items:center;transition:background .18s ease,transform .18s ease}
+.friend-tree-step button:hover{background:#efe7d4;transform:scale(1.07)}
+@media(max-width:700px){.friend-tree-step{left:10px;right:10px}.friend-tree-step button{width:44px;height:44px;font-size:27px}}
+
 /* ——— Friend-page Godswood: compact stage + a nameplate with exactly one
    name — the friend's. Scene canvas is WebGL; fallback shows when absent. ——— */
 .friend-godswood{position:relative;height:78svh;min-height:480px;overflow:hidden;background:radial-gradient(ellipse at 50% 56%,#f2ead8 0%,#e8e2d4 58%,#d9d0bd 100%);border-block:1px solid var(--line)}
