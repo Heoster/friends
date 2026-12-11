@@ -1,6 +1,6 @@
 // The Godswood weirwood — Game of Thrones' "heart tree" of Winterfell:
 // bone-white bark, crimson five-lobed leaves, a carved face that bleeds sap,
-// a black still pool, dark grove silhouettes fading into mist.
+// and a black still pool, alone in paper-coloured mist.
 //
 // Built on standard three.js practice:
 //   - one WebGLRenderer per canvas, resize driven by ResizeObserver (never
@@ -696,24 +696,6 @@ export function createGodswood(options: Options): Godswood | null {
   const poolMap = poolTexture();
   const pool = new THREE.Mesh(new THREE.CircleGeometry(POOL.radius, 48), new THREE.MeshBasicMaterial({ map: poolMap, transparent: true, depthWrite: false }));
   pool.rotation.x = -Math.PI / 2; pool.position.set(POOL.x, -.148, POOL.z); scene.add(pool);
-
-  // Distant grove: dark unlit trunks that fog swallows into the mist.
-  const backdrop = new THREE.Group();
-  const backdropMaterial = new THREE.MeshBasicMaterial({ color: 0x2a3527 });
-  const backdropCount = mobile ? 5 : 9;
-  for (let i = 0; i < backdropCount; i++) {
-    const spread = (i / Math.max(1, backdropCount - 1) - .5) * 44 + (i % 2 ? 3 : -3);
-    const height = 15 + (i * 37 % 11);
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.35, .9, height, 6), backdropMaterial);
-    trunk.position.set(spread, height / 2 - 2, -17 - (i * 13 % 9));
-    trunk.rotation.z = ((i * 29 % 7) - 3) * .02;
-    backdrop.add(trunk);
-    const crownBlob = new THREE.Mesh(new THREE.SphereGeometry(3.4 + (i * 17 % 5) * .5, 8, 6), backdropMaterial);
-    crownBlob.position.set(spread, height - 3.4, trunk.position.z);
-    crownBlob.scale.set(1.5, .7, 1);
-    backdrop.add(crownBlob);
-  }
-  scene.add(backdrop);
 
   // The tree.
   const leafGeo = leafGeometry();
