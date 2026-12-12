@@ -45,21 +45,13 @@ export default function FriendTree({ friends, quality }: Props) {
     sceneRef.current = scene;
     scene.setRotationEnabled(rotationRef.current);
 
-    let scrollIdleTimer = 0;
-    // While the grove is scrolling, the friend card steps aside (phone CSS
-    // gates the visual to small screens) so the tree stays unobstructed; it
-    // returns once the visitor stops.
-    const markTreeScrolling = () => {
-      root.classList.add('tree-scrolling');
-      window.clearTimeout(scrollIdleTimer);
-      scrollIdleTimer = window.setTimeout(() => root.classList.remove('tree-scrolling'), 700);
-    };
     // measureTree/applyTreeProgress live in the component body so arrow
-    // navigation and the scroll reader share one set of numbers.
+    // navigation and the scroll reader share one set of numbers. Scrolling
+    // only updates progress (name index) — no scroll-driven visuals.
     measureTree();
     applyTreeProgress();
     const onViewportChange = () => { measureTree(); applyTreeProgress(); };
-    const onTreeScroll = () => { applyTreeProgress(); markTreeScrolling(); };
+    const onTreeScroll = () => applyTreeProgress();
     window.addEventListener('resize', onViewportChange, { passive: true });
     window.addEventListener('scroll', onTreeScroll, { passive: true });
     const bodyResizeObserver = new ResizeObserver(onViewportChange);
@@ -101,8 +93,6 @@ export default function FriendTree({ friends, quality }: Props) {
       killDrag?.();
       visibility.disconnect();
       bodyResizeObserver.disconnect();
-      window.clearTimeout(scrollIdleTimer);
-      root.classList.remove('tree-scrolling');
       window.removeEventListener('resize', onViewportChange);
       window.removeEventListener('scroll', onTreeScroll);
       scene.dispose();
@@ -149,7 +139,8 @@ export default function FriendTree({ friends, quality }: Props) {
     const target = docTop + ((index + .5) / friends.length) * travel;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (window.__saareLenis) window.__saareLenis.scrollTo(target, reduced ? { immediate: true } : { duration: .6 });
-    else window.scrollTo({ top: target, behavior: reduced ? 'instant' : 'smooth' });
+    // Mobile has no Lenis: keep programmatic jumps instant (no scroll animation).
+    else window.scrollTo({ top: target, behavior: reduced || quality === 'mobile' ? 'instant' : 'smooth' });
   };
   return <>
     <div className="friend-tree-intro">

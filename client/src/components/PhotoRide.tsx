@@ -60,7 +60,8 @@ function MobilePhotoRide({ frames }: Props) {
       lockUntil.current = performance.now() + 450;
       node.scrollTo({
         left: node.scrollLeft + delta,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        // Mobile path: no scroll animations — snap instantly (CSS snap holds the rest).
+        behavior: 'instant',
       });
       // Re-sync with the final resting position once the lock window closes.
       window.setTimeout(() => { lockUntil.current = 0; updateFrame(); }, 470);

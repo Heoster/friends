@@ -11,16 +11,6 @@ const desktopBlocks = [
   '.friend-profile-hero-inner', '.friend-profile-grid > article', '.friend-profile-foot',
 ].join(',');
 
-// A small number of content groups only on mobile: native scroll + IntersectionObserver,
-// no per-photo ScrollTriggers or per-card transforms on touch devices.
-const mobileBlocks = [
-  '.section-label', '.story-intro', '.story-lower', '.timeline-strip', '.chalk-quote',
-  '.archive-heading', '.archive-tools', '.archive-end', '.friends-heading', '.friend-tree-intro',
-  '.friends-tools', '.profile-note', '.ride-mobile-shell', '.heoster-teaser > div:not(.teaser-mark)',
-  '.sendoff', '.heoster-hero', '.heoster-content > .heoster-chapter', '.heoster-content > .memory-note',
-  '.friend-profile-hero-inner', '.friend-profile-grid', '.friend-profile-foot',
-].join(',');
-
 export function useScrollReveals() {
   useEffect(() => {
     const compact = window.matchMedia(compactQuery);
@@ -28,50 +18,6 @@ export function useScrollReveals() {
     let cleanup = () => {};
     let generation = 0;
     let disposed = false;
-
-    const setupMobile = () => {
-      if (!('IntersectionObserver' in window)) return () => {};
-      const selector = mobileBlocks;
-      const observed = new Set<HTMLElement>();
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) if (entry.isIntersecting && entry.target instanceof HTMLElement) {
-          entry.target.classList.add('mobile-revealed');
-          observer.unobserve(entry.target);
-          observed.delete(entry.target);
-        }
-      }, { rootMargin: '0px 0px -8% 0px', threshold: .02 });
-      const watch = (element: HTMLElement) => {
-        if (element.dataset.mobileRevealReady) return;
-        element.dataset.mobileRevealReady = 'true';
-        element.classList.add('mobile-reveal');
-        observer.observe(element); observed.add(element);
-      };
-      const scan = (node: ParentNode) => {
-        if (node instanceof HTMLElement && node.matches(selector)) watch(node);
-        node.querySelectorAll<HTMLElement>(selector).forEach(watch);
-      };
-      scan(document);
-      const mutations = new MutationObserver(records => {
-        for (const record of records) {
-          record.addedNodes.forEach(node => { if (node instanceof HTMLElement) scan(node); });
-          record.removedNodes.forEach(node => {
-            if (!(node instanceof HTMLElement)) return;
-            [node, ...Array.from(node.querySelectorAll<HTMLElement>(selector))].forEach(element => {
-              observer.unobserve(element); observed.delete(element);
-            });
-          });
-        }
-      });
-      mutations.observe(document.body, { childList: true, subtree: true });
-      return () => {
-        mutations.disconnect(); observer.disconnect();
-        document.querySelectorAll<HTMLElement>('.mobile-reveal').forEach(element => {
-          element.classList.remove('mobile-reveal', 'mobile-revealed');
-          delete element.dataset.mobileRevealReady;
-        });
-        observed.clear();
-      };
-    };
 
     const setupDesktop = async (current: number) => {
       const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
@@ -142,8 +88,10 @@ export function useScrollReveals() {
     const configure = async () => {
       const current = ++generation;
       cleanup(); cleanup = () => {};
-      if (reducedMotion.matches) return;
-      if (compact.matches) { cleanup = setupMobile(); return; }
+      // Mobile: no scroll-triggered reveals at all — content is static and
+      // fully visible (the desktop path's cleanup also clears any leftover
+      // inline styles when the viewport crosses the breakpoint).
+      if (reducedMotion.matches || compact.matches) return;
       const desktopCleanup = await setupDesktop(current);
       if (disposed || current !== generation) { desktopCleanup(); return; }
       cleanup = desktopCleanup;

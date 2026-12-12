@@ -222,9 +222,8 @@
   .archive-info-actions{position:sticky;bottom:-8px;z-index:2;flex:none;min-height:40px;padding:5px 0 1px;background:linear-gradient(180deg,#10251fe8,#10251ffb);border-top:1px solid #f0efe43b}
 }
 
-/* Lightweight mobile path: native scroll, snap carousel, no per-frame WebGL. */
-.mobile-reveal{opacity:0;transform:translate3d(0,10px,0);transition:opacity .34s ease,transform .38s cubic-bezier(.2,.7,.25,1)}
-.mobile-reveal.mobile-revealed{opacity:1;transform:none}
+/* Lightweight mobile path: native scroll, snap carousel, no per-frame WebGL.
+   (No reveal animation on mobile — content is visible as-is.) */
 @media(max-width:700px),(pointer:coarse){
   .friend-tree-scroll-mobile{height:300svh}
   .friend-tree-stage-mobile{position:sticky;top:0;height:100svh;min-height:0;background:radial-gradient(ellipse at 50% 60%,#f3ead7,#e8e2d4 68%,#d9d0bd)}
@@ -262,12 +261,12 @@
   .ride-mobile-hint{margin:10px 20px 0;color:#a9c098;font:7px var(--mono);letter-spacing:.035em}
 }
 @media(prefers-reduced-motion:reduce){
-  .mobile-reveal,.mobile-reveal.mobile-revealed{opacity:1!important;transform:none!important;transition:none!important}
   .ride-mobile-track{scroll-behavior:auto}
 }
 @media(max-width:700px),(pointer:coarse){
   .ticker-track,.chalk-orbit,.scroll-invite b,.gesture-icon{animation:none!important}
   .ticker-track{transform:none!important}
+  .scroll-vine{display:none}
 }
 
 /* Original ancient-grove palette: ash parchment, deep forest, oxblood leaves and old gold. */
@@ -448,15 +447,12 @@ button:not(:disabled):active{transform:translate(var(--mx,0px),var(--my,0px)) sc
 .heoster-author-portrait{perspective:600px}
 .heoster-author-portrait img{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .22s ease-out}
 
-/* ——— Tree on phones: friend card steps aside while scrolling (JS toggles
-   .tree-scrolling), returns when the visitor stops; the active name stays
-   readable in the slim bottom bar; blur dropped while the scene renders. ——— */
+/* ——— Tree on phones: the name card stays visible (no scroll-driven hide);
+   blur dropped while the scene renders. ——— */
 .friend-tree-bottom-name{display:none}
 @media(max-width:700px){
-  .friend-tree-friend-card{animation:none;backdrop-filter:none;background:#f5f0e4f4;transition:opacity .35s ease,transform .35s ease,visibility .35s ease}
-  .friend-tree-scroll.tree-scrolling .friend-tree-friend-card{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none}
+  .friend-tree-friend-card{animation:none;backdrop-filter:none;background:#f5f0e4f4}
   .friend-tree-bottom-hint{display:none}
-  .friend-tree-bottom-name{display:block;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8d643e;font-weight:600}
 }
 
 /* ——— Phone text behaviour: slower, calmer wind drift, and the dense card

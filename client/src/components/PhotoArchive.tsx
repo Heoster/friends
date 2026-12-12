@@ -86,7 +86,8 @@ export default function PhotoArchive({ onToast, initialPhotoId }: Props) {
         const delta = rect.top + rect.height / 2 - window.innerHeight * .54;
         if (Math.abs(delta) < 12) return;
         if (window.__saareLenis) window.__saareLenis.scrollTo(window.scrollY + delta, { duration: .35 });
-        else window.scrollBy({ top: delta, behavior: 'smooth' });
+        // Touch path (≈mobile, no Lenis): instant re-centre, no scroll animation.
+        else window.scrollBy({ top: delta, behavior: 'instant' });
       });
     }
   }
