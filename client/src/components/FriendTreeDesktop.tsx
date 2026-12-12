@@ -45,37 +45,16 @@ export default function FriendTree({ friends, quality }: Props) {
     sceneRef.current = scene;
     scene.setRotationEnabled(rotationRef.current);
 
-    // Scroll progress without layout reads in the handler: the section's
-    // document offset is cached and re-measured only when layout changes.
-    let sectionDocTop = 0;
-    let scrollTravel = 1;
-    let scrollIdleTimer = 0;
-    const measureSection = () => {
-      const rect = root.getBoundingClientRect();
-      sectionDocTop = rect.top + window.scrollY;
-      scrollTravel = Math.max(1, root.offsetHeight - window.innerHeight);
-    };
-    // While the grove is scrolling, the friend card steps aside (phone CSS
-    // gates the visual to small screens) so the tree stays unobstructed; it
-    // returns once the visitor stops.
-    const markTreeScrolling = () => {
-      root.classList.add('tree-scrolling');
-      window.clearTimeout(scrollIdleTimer);
-      scrollIdleTimer = window.setTimeout(() => root.classList.remove('tree-scrolling'), 700);
-    };
-    const updateScrollProgress = () => {
-      const progress = Math.min(1, Math.max(0, (window.scrollY - sectionDocTop) / scrollTravel));
-      progressRef.current = progress;
-      const next = Math.min(friends.length - 1, Math.floor(progress * friends.length));
-      if (next !== friendIndexRef.current) { friendIndexRef.current = next; setActiveFriendIndex(next); }
-    };
-    measureSection();
-    updateScrollProgress();
-    const onViewportChange = () => { measureSection(); updateScrollProgress(); };
-    const onTreeScroll = () => { updateScrollProgress(); markTreeScrolling(); };
+    // measureTree/applyTreeProgress live in the component body so arrow
+    // navigation and the scroll reader share one set of numbers. Scrolling
+    // only updates progress (name index) — no scroll-driven visuals.
+    measureTree();
+    applyTreeProgress();
+    const onViewportChange = () => { measureTree(); applyTreeProgress(); };
+    const onTreeScroll = () => applyTreeProgress();
     window.addEventListener('resize', onViewportChange, { passive: true });
     window.addEventListener('scroll', onTreeScroll, { passive: true });
-    const bodyResizeObserver = new ResizeObserver(measureSection);
+    const bodyResizeObserver = new ResizeObserver(onViewportChange);
     bodyResizeObserver.observe(document.body);
 
     // Only render while the grove is on screen.
@@ -84,24 +63,27 @@ export default function FriendTree({ friends, quality }: Props) {
     });
     visibility.observe(root);
 
-    // GSAP Observer: a horizontal touch-drag spins the tree like grabbing it.
-    // lockAxis keeps vertical swipes scrolling the page (touch-action: pan-y
-    // on the section already claims only the vertical axis for the browser).
+    // GSAP Observer: drag-to-spin the tree with touch AND mouse (the canvas
+    // is the interaction surface). lockAxis keeps vertical swipes scrolling
+    // the page (touch-action: pan-y on the section already claims only the
+    // vertical axis), preventDefault:false leaves native scrolling alone,
+    // and the press gate ignores hover moves — only an actual drag spins.
     let cancelled = false;
     let killDrag: (() => void) | null = null;
     void (async () => {
       const { default: Observer } = await import('gsap/Observer');
       if (cancelled) return;
+      let dragging = false;
       const drag = Observer.create({
         target: root,
-        type: 'touch',
+        type: 'pointer',
         lockAxis: true,
         dragMinimum: 6,
         allowClicks: true,
-        // The section's `touch-action: pan-y` already owns the axes; never
-        // preventDefault so vertical swipes keep scrolling the page natively.
         preventDefault: false,
-        onChangeX: self => scene.addSpin(self.deltaX * .005),
+        onPress: () => { dragging = true; },
+        onRelease: () => { dragging = false; },
+        onChangeX: self => { if (dragging) scene.addSpin(self.deltaX * .005); },
       });
       killDrag = () => drag.kill();
     })();
@@ -111,8 +93,6 @@ export default function FriendTree({ friends, quality }: Props) {
       killDrag?.();
       visibility.disconnect();
       bodyResizeObserver.disconnect();
-      window.clearTimeout(scrollIdleTimer);
-      root.classList.remove('tree-scrolling');
       window.removeEventListener('resize', onViewportChange);
       window.removeEventListener('scroll', onTreeScroll);
       scene.dispose();
@@ -126,21 +106,41 @@ export default function FriendTree({ friends, quality }: Props) {
   const safeProfileNote = activeFriend && ['public-bio', 'public-limited'].includes(activeFriend.profileStatus) && activeFriend.profileSummary
     ? activeFriend.profileSummary
     : 'Public bio confirm nahi hui—face se pehchaan ya details guess nahi ki.';
-  // Arrow navigation: scroll to the friend's slice of the section so scroll
-  // stays the single source of truth (the index reconciles as it travels).
-  const stepFriend = (delta: number) => {
+  // Shared scroll metrics: the reader and the arrows must use the exact
+  // same numbers, and travel = the stage's sticky range (stage height, NOT
+  // window height — the stage can be taller than innerHeight via
+  // min-height/svh vs browser chrome, which used to overshoot the sticky
+  // range and scroll the name card off-screen after an arrow jump).
+  const metricsRef = useRef({ docTop: 0, travel: 1 });
+  const measureTree = () => {
     const root = section.current;
-    if (!root || !friends.length) return;
+    if (!root) return;
     const rect = root.getBoundingClientRect();
-    const docTop = rect.top + window.scrollY;
-    const travel = Math.max(1, root.offsetHeight - window.innerHeight);
+    const stageHeight = root.querySelector<HTMLElement>('.friend-tree-stage')?.offsetHeight ?? window.innerHeight;
+    metricsRef.current.docTop = rect.top + window.scrollY;
+    metricsRef.current.travel = Math.max(1, root.offsetHeight - stageHeight);
+  };
+  const applyTreeProgress = () => {
+    const { docTop, travel } = metricsRef.current;
+    const progress = Math.min(1, Math.max(0, (window.scrollY - docTop) / travel));
+    progressRef.current = progress;
+    const next = Math.min(friends.length - 1, Math.floor(progress * friends.length));
+    if (next !== friendIndexRef.current) { friendIndexRef.current = next; setActiveFriendIndex(next); }
+  };
+  // Arrow navigation: measure first, then scroll to that friend's slice —
+  // landing index is guaranteed to equal the intended index.
+  const stepFriend = (delta: number) => {
+    if (!friends.length) return;
+    measureTree();
+    const { docTop, travel } = metricsRef.current;
     const index = (friendIndexRef.current + delta + friends.length) % friends.length;
     friendIndexRef.current = index;
     setActiveFriendIndex(index);
     const target = docTop + ((index + .5) / friends.length) * travel;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (window.__saareLenis) window.__saareLenis.scrollTo(target, reduced ? { immediate: true } : { duration: .6 });
-    else window.scrollTo({ top: target, behavior: reduced ? 'instant' : 'smooth' });
+    // Mobile has no Lenis: keep programmatic jumps instant (no scroll animation).
+    else window.scrollTo({ top: target, behavior: reduced || quality === 'mobile' ? 'instant' : 'smooth' });
   };
   return <>
     <div className="friend-tree-intro">

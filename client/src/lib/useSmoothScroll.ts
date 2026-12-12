@@ -5,15 +5,10 @@ import { isPageScrollLocked } from './scrollLock';
 declare global { interface Window { __saareLenis?: Lenis } }
 const compactQuery = '(max-width: 700px), (pointer: coarse)';
 
-// Lenis runs on every device except prefers-reduced-motion. Exactly one driver
-// calls lenis.raf in either mode:
-//   - phone/tablet (compact): Lenis's own `autoRaf`, so the GSAP/ScrollTrigger
-//     bundle is never downloaded on touch devices (nothing on the compact path
-//     uses ScrollTrigger — reveals use IntersectionObserver, the ride is a DOM
-//     carousel, the tree reads native scroll);
-//   - desktop: the GSAP ticker, which ScrollTrigger must share.
-// `syncTouch` stays off so native touch scrolling keeps its momentum; Lenis
-// only smooths wheel and programmatic scrolls on phones.
+// Mobile (compact) uses native scrolling only — no Lenis and no smooth-scroll
+// animation on touch devices: anchors, arrow jumps and restores all land
+// instantly there. Desktop runs Lenis driven by the GSAP ticker, which
+// ScrollTrigger must share (exactly one driver calls lenis.raf).
 export function useSmoothScroll() {
   useEffect(() => {
     const compact = window.matchMedia(compactQuery);
@@ -34,12 +29,12 @@ export function useSmoothScroll() {
     const configure = async () => {
       const current = ++generation;
       stop();
-      if (reducedMotion.matches) return;
-      const onCompact = compact.matches;
+      // Mobile (and reduced motion): native scroll only — no Lenis.
+      if (reducedMotion.matches || compact.matches) return;
       const LenisModule = await import('lenis');
-      if (disposed || current !== generation || reducedMotion.matches || compact.matches !== onCompact) return;
+      if (disposed || current !== generation || reducedMotion.matches || compact.matches) return;
       const smooth = new LenisModule.default({
-        autoRaf: onCompact,
+        autoRaf: false,
         lerp: .11,
         smoothWheel: true,
         syncTouch: false,
@@ -47,11 +42,11 @@ export function useSmoothScroll() {
         anchors: true,
         respectReducedMotion: true,
       });
-      if (!onCompact) {
+      {
         const [gsapModule, triggerModule] = await Promise.all([
           import('gsap'), import('gsap/ScrollTrigger'),
         ]);
-        if (disposed || current !== generation || compact.matches !== onCompact || reducedMotion.matches) {
+        if (disposed || current !== generation || compact.matches || reducedMotion.matches) {
           smooth.destroy();
           return;
         }

@@ -222,9 +222,8 @@
   .archive-info-actions{position:sticky;bottom:-8px;z-index:2;flex:none;min-height:40px;padding:5px 0 1px;background:linear-gradient(180deg,#10251fe8,#10251ffb);border-top:1px solid #f0efe43b}
 }
 
-/* Lightweight mobile path: native scroll, snap carousel, no per-frame WebGL. */
-.mobile-reveal{opacity:0;transform:translate3d(0,10px,0);transition:opacity .34s ease,transform .38s cubic-bezier(.2,.7,.25,1)}
-.mobile-reveal.mobile-revealed{opacity:1;transform:none}
+/* Lightweight mobile path: native scroll, snap carousel, no per-frame WebGL.
+   (No reveal animation on mobile — content is visible as-is.) */
 @media(max-width:700px),(pointer:coarse){
   .friend-tree-scroll-mobile{height:300svh}
   .friend-tree-stage-mobile{position:sticky;top:0;height:100svh;min-height:0;background:radial-gradient(ellipse at 50% 60%,#f3ead7,#e8e2d4 68%,#d9d0bd)}
@@ -262,12 +261,12 @@
   .ride-mobile-hint{margin:10px 20px 0;color:#a9c098;font:7px var(--mono);letter-spacing:.035em}
 }
 @media(prefers-reduced-motion:reduce){
-  .mobile-reveal,.mobile-reveal.mobile-revealed{opacity:1!important;transform:none!important;transition:none!important}
   .ride-mobile-track{scroll-behavior:auto}
 }
 @media(max-width:700px),(pointer:coarse){
   .ticker-track,.chalk-orbit,.scroll-invite b,.gesture-icon{animation:none!important}
   .ticker-track{transform:none!important}
+  .scroll-vine{display:none}
 }
 
 /* Original ancient-grove palette: ash parchment, deep forest, oxblood leaves and old gold. */
@@ -404,7 +403,13 @@ html.wind-rtl body :is(h1,h2,h3,h4,blockquote,.section-label,.side-whisper,.open
    wind. Placed after the wind rules so the combined animation list wins, and
    the reverse-direction rule (higher specificity) still applies on top. ——— */
 @keyframes rise-in{from{opacity:0}to{opacity:1}}
-.opening>:not(.chalk-orbit){animation:rise-in .9s ease both,wind-drift var(--wind-dur) ease-in-out infinite}
+/* backwards fill: after the entrance finishes, opacity falls back to the
+   base value — a reversed animation can never strand text at opacity:0. */
+.opening>:not(.chalk-orbit){animation:rise-in .9s ease backwards,wind-drift var(--wind-dur) ease-in-out infinite}
+/* The wind-rtl rule flips animation-direction for the whole list; scope the
+   reversal to the wind-drift track only so the entrance always plays forward
+   (specificity beats the generic rtl rule). */
+html.wind-rtl .opening>:not(.chalk-orbit){animation-direction:normal,reverse}
 .opening>:nth-child(2){animation-delay:.06s,0s}
 .opening>:nth-child(3){animation-delay:.12s,0s}
 .opening>:nth-child(4){animation-delay:.18s,0s}
@@ -442,13 +447,12 @@ button:not(:disabled):active{transform:translate(var(--mx,0px),var(--my,0px)) sc
 .heoster-author-portrait{perspective:600px}
 .heoster-author-portrait img{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .22s ease-out}
 
-/* ——— Tree on phones: friend card steps aside while scrolling (JS toggles
-   .tree-scrolling), returns when the visitor stops; the active name stays
-   readable in the slim bottom bar; blur dropped while the scene renders. ——— */
+/* ——— Tree on mobile: no friend card and no ‹ › step buttons over the
+   canvas — scrolling drives the name, shown in the slim bottom bar. ——— */
 .friend-tree-bottom-name{display:none}
-@media(max-width:700px){
-  .friend-tree-friend-card{animation:none;backdrop-filter:none;background:#f5f0e4f4;transition:opacity .35s ease,transform .35s ease,visibility .35s ease}
-  .friend-tree-scroll.tree-scrolling .friend-tree-friend-card{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none}
+@media(max-width:700px),(pointer:coarse){
+  .friend-tree-friend-card{display:none}
+  .friend-tree-step{display:none}
   .friend-tree-bottom-hint{display:none}
   .friend-tree-bottom-name{display:block;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8d643e;font-weight:600}
 }
@@ -462,13 +466,21 @@ button:not(:disabled):active{transform:translate(var(--mx,0px),var(--my,0px)) sc
   .archive-card h3,.friend-card h3{animation:none}
 }
 
+/* ——— Name card resting spot: explicit below the header (the static
+   position used to land at the stage's top-left corner). Reduced-motion
+   overrides with left/top auto !important further down still win. ——— */
+.friend-tree-friend-card{left:clamp(16px,4vw,64px);top:96px}
+@media(max-width:700px){.friend-tree-friend-card{left:12px;top:72px}}
+
 /* ——— Friend navigation arrows on the main tree stage (wrap around; the
    click scrolls to that friend's slice so scroll stays the source of truth). ——— */
 .friend-tree-step{position:absolute;z-index:5;top:50%;left:14px;right:14px;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
 .friend-tree-step button{pointer-events:auto;width:46px;height:46px;padding:0 0 5px;border-radius:50%;border:1px solid #596b4a70;background:#f5f0e4e8;color:#26392c;font:600 30px/1 var(--serif);cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 6px 18px #28352524;display:grid;place-items:center;transition:background .18s ease,transform .18s ease}
 .friend-tree-step button:hover{background:#efe7d4;transform:scale(1.07)}
-@media(max-width:700px){.friend-tree-step{left:10px;right:10px}.friend-tree-step button{width:44px;height:44px;font-size:27px}}
 
+/* Interactive stage: pointer-drag spins the tree (Observer) — keep the
+   browser from selecting text while dragging. */
+.friend-tree-stage,.friend-godswood{-webkit-user-select:none;user-select:none}
 /* ——— Friend-page Godswood: compact stage + a nameplate with exactly one
    name — the friend's. Scene canvas is WebGL; fallback shows when absent. ——— */
 .friend-godswood{position:relative;height:78svh;min-height:480px;overflow:hidden;background:radial-gradient(ellipse at 50% 56%,#f2ead8 0%,#e8e2d4 58%,#d9d0bd 100%);border-block:1px solid var(--line)}
@@ -488,9 +500,10 @@ button:not(:disabled):active{transform:translate(var(--mx,0px),var(--my,0px)) sc
 .selfie-dialog{position:relative;width:min(680px,100%);max-height:92svh;overflow:auto;background:var(--paper);padding:26px 26px 24px;box-shadow:0 24px 90px #071a13a8;border-top:4px solid var(--marigold);color:var(--ink)}
 .selfie-dialog h2{font:600 clamp(26px,4vw,36px)/1.05 var(--serif);letter-spacing:-.04em;margin:8px 0 14px}
 .selfie-frame{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e8e2d4;border:1px solid var(--line)}
-/* Tree preview: cover-crop then zoom into the tree — mirrors the canvas
-   math in capture() (TREE_ZOOM + the same anchor point). */
-.selfie-tree{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.65);transform-origin:46% 53%}
+/* Tree preview: shows exactly the snapshot's adaptive crop (fractions from
+   Godswood.snapshot) — pixel-identical to what capture() exports. */
+.selfie-tree-clip{position:absolute;inset:0;overflow:hidden}
+.selfie-tree-clip img{position:absolute;max-width:none;width:var(--tree-w);height:var(--tree-h);left:var(--tree-x);top:var(--tree-y)}
 .selfie-cam{position:absolute;right:4%;bottom:9%;height:36%;aspect-ratio:1;object-fit:cover;transform:scaleX(-1);border-radius:50%;border:4px solid #f5f0e4;box-shadow:0 0 0 2px #8d643e,0 8px 24px #18372f55;background:#18372f}
 .selfie-cam.is-hidden{display:none}
 .selfie-cam-photo{transform:none;object-position:center}

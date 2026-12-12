@@ -64,6 +64,7 @@ function ScrollManager() {
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const compact = window.matchMedia('(max-width: 700px), (pointer: coarse)');
     let cancelled = false;
     let userInteracted = false;
     let frame = 0;
@@ -78,7 +79,7 @@ function ScrollManager() {
       if (window.__saareLenis) {
         // No offset: scroll-padding-top on <html> applies to element targets.
         window.__saareLenis.scrollTo(target, immediate ? { immediate: true } : { duration: .55 });
-      } else target.scrollIntoView({ behavior: reduced || immediate ? 'instant' : 'smooth', block: 'start' });
+      } else target.scrollIntoView({ behavior: reduced || immediate || compact.matches ? 'instant' : 'smooth', block: 'start' });
     };
     const scrollToTop = () => {
       if (window.__saareLenis) window.__saareLenis.scrollTo(0, { immediate: true });
