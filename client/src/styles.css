@@ -404,7 +404,13 @@ html.wind-rtl body :is(h1,h2,h3,h4,blockquote,.section-label,.side-whisper,.open
    wind. Placed after the wind rules so the combined animation list wins, and
    the reverse-direction rule (higher specificity) still applies on top. ——— */
 @keyframes rise-in{from{opacity:0}to{opacity:1}}
-.opening>:not(.chalk-orbit){animation:rise-in .9s ease both,wind-drift var(--wind-dur) ease-in-out infinite}
+/* backwards fill: after the entrance finishes, opacity falls back to the
+   base value — a reversed animation can never strand text at opacity:0. */
+.opening>:not(.chalk-orbit){animation:rise-in .9s ease backwards,wind-drift var(--wind-dur) ease-in-out infinite}
+/* The wind-rtl rule flips animation-direction for the whole list; scope the
+   reversal to the wind-drift track only so the entrance always plays forward
+   (specificity beats the generic rtl rule). */
+html.wind-rtl .opening>:not(.chalk-orbit){animation-direction:normal,reverse}
 .opening>:nth-child(2){animation-delay:.06s,0s}
 .opening>:nth-child(3){animation-delay:.12s,0s}
 .opening>:nth-child(4){animation-delay:.18s,0s}
@@ -475,6 +481,9 @@ button:not(:disabled):active{transform:translate(var(--mx,0px),var(--my,0px)) sc
 .friend-tree-step button:hover{background:#efe7d4;transform:scale(1.07)}
 @media(max-width:700px){.friend-tree-step{left:10px;right:10px}.friend-tree-step button{width:44px;height:44px;font-size:27px}}
 
+/* Interactive stage: pointer-drag spins the tree (Observer) — keep the
+   browser from selecting text while dragging. */
+.friend-tree-stage,.friend-godswood{-webkit-user-select:none;user-select:none}
 /* ——— Friend-page Godswood: compact stage + a nameplate with exactly one
    name — the friend's. Scene canvas is WebGL; fallback shows when absent. ——— */
 .friend-godswood{position:relative;height:78svh;min-height:480px;overflow:hidden;background:radial-gradient(ellipse at 50% 56%,#f2ead8 0%,#e8e2d4 58%,#d9d0bd 100%);border-block:1px solid var(--line)}

@@ -71,24 +71,27 @@ export default function FriendTree({ friends, quality }: Props) {
     });
     visibility.observe(root);
 
-    // GSAP Observer: a horizontal touch-drag spins the tree like grabbing it.
-    // lockAxis keeps vertical swipes scrolling the page (touch-action: pan-y
-    // on the section already claims only the vertical axis for the browser).
+    // GSAP Observer: drag-to-spin the tree with touch AND mouse (the canvas
+    // is the interaction surface). lockAxis keeps vertical swipes scrolling
+    // the page (touch-action: pan-y on the section already claims only the
+    // vertical axis), preventDefault:false leaves native scrolling alone,
+    // and the press gate ignores hover moves — only an actual drag spins.
     let cancelled = false;
     let killDrag: (() => void) | null = null;
     void (async () => {
       const { default: Observer } = await import('gsap/Observer');
       if (cancelled) return;
+      let dragging = false;
       const drag = Observer.create({
         target: root,
-        type: 'touch',
+        type: 'pointer',
         lockAxis: true,
         dragMinimum: 6,
         allowClicks: true,
-        // The section's `touch-action: pan-y` already owns the axes; never
-        // preventDefault so vertical swipes keep scrolling the page natively.
         preventDefault: false,
-        onChangeX: self => scene.addSpin(self.deltaX * .005),
+        onPress: () => { dragging = true; },
+        onRelease: () => { dragging = false; },
+        onChangeX: self => { if (dragging) scene.addSpin(self.deltaX * .005); },
       });
       killDrag = () => drag.kill();
     })();

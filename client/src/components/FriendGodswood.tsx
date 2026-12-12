@@ -46,18 +46,22 @@ export default function FriendGodswood({ friendName }: { friendName: string }) {
         });
         sceneRef.current = scene;
         if (!scene) { root.classList.add('tree-webgl-failed'); return; }
-        // Horizontal touch-drag spins the tree (same feel as the main grove).
+        // Horizontal drag (touch + mouse) spins the tree — same press-gated
+        // Observer setup as the main grove.
         void (async () => {
           const { default: Observer } = await import('gsap/Observer');
           if (cancelled || !scene) return;
+          let dragging = false;
           const drag = Observer.create({
             target: root,
-            type: 'touch',
+            type: 'pointer',
             lockAxis: true,
             dragMinimum: 6,
             allowClicks: true,
             preventDefault: false,
-            onChangeX: self => scene?.addSpin(self.deltaX * .005),
+            onPress: () => { dragging = true; },
+            onRelease: () => { dragging = false; },
+            onChangeX: self => { if (dragging) scene?.addSpin(self.deltaX * .005); },
           });
           killDrag = () => drag.kill();
         })();
