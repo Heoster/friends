@@ -3,6 +3,7 @@ import { Link, Route, Routes, useLocation, useNavigationType, useParams } from '
 const PhotoRide = lazy(() => import('./components/PhotoRide'));
 const HeosterPage = lazy(() => import('./components/HeosterPage'));
 const FriendPage = lazy(() => import('./components/FriendPage'));
+const MobileLanding = lazy(() => import('./components/MobileLanding'));
 import PhotoArchive from './components/PhotoArchive';
 import Friends from './components/Friends';
 import SoundToggle from './components/SoundToggle';
@@ -271,7 +272,7 @@ export default function App() {
     <ScrollManager />
     <div className="scroll-vine" aria-hidden="true" />
     <div className="film-grain" aria-hidden="true" />
-    <Routes><Route path="/" element={<Home onToast={setToast} />} /><Route path="/photos/:id" element={<PhotoRoute onToast={setToast} />} /><Route path="/heoster" element={<><Header /><Suspense fallback={<main className="not-found">Heoster ka page khul raha hai…</main>}><HeosterPage /></Suspense><Footer /></>} /><Route path="/friends/:slug" element={<><Header /><Suspense fallback={<main className="friend-profile-loading">Dost ka page khul raha hai…</main>}><FriendPage /></Suspense><Footer /></>} /><Route path="*" element={<><Header /><main className="not-found"><h1>Arre, yeh page toh gayab hai.</h1><Link to="/">Gang ke paas wapas aa ↗</Link></main><Footer /></>} /></Routes>
+    <Routes><Route path="/" element={<Home onToast={setToast} />} /><Route path="/photos/:id" element={<PhotoRoute onToast={setToast} />} /><Route path="/heoster" element={<><Header /><Suspense fallback={<main className="not-found">Heoster ka page khul raha hai…</main>}><HeosterPage /></Suspense><Footer /></>} /><Route path="/friends/:slug" element={<><Header /><Suspense fallback={<main className="friend-profile-loading">Dost ka page khul raha hai…</main>}><FriendPage /></Suspense><Footer /></>} /><Route path="/mobile" element={<Suspense fallback={<main className="ride-loading">Mobile experience khul rahi hai…</main>}><MobileLanding onToast={setToast} /></Suspense>} /><Route path="*" element={<><Header /><main className="not-found"><h1>Arre, yeh page toh gayab hai.</h1><Link to="/">Gang ke paas wapas aa ↗</Link></main><Footer /></>} /></Routes>
     <CareReminder />{toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
   </></BackgroundMusicProvider>;
 }
