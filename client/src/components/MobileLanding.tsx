@@ -93,7 +93,7 @@ function MobileExperience({ onToast }: Props) {
   return (
     <div className="ml-page">
       <header className="ml-topbar">
-        <Link to="/" className="brand-lockup" aria-label="Saare Yaar home">
+        <Link to="/mobile" className="brand-lockup" aria-label="Saare Yaar mobile home">
           <span className="brand-seal">SY</span>
           <span>SAARE YAAR<small>CLASS WALI YAARI · 2024</small></span>
         </Link>
@@ -134,7 +134,7 @@ function MobileExperience({ onToast }: Props) {
         <section className="sendoff section-pad" aria-labelledby="ml-sendoff-title"><span className="sendoff-top" data-scramble>LAST PAGE OF THIS SCROLL</span><h2 id="ml-sendoff-title"><span data-scramble>Ab group chat mein</span><br /><em data-scramble>bhej bhi de, yaar.</em></h2><p>Kisi ko tag kar. Koi na koi bolega: “yeh photo kisne li thi?” Bas, wahi toh magic hai.</p><div className="sendoff-actions"><button className="send-button" type="button" onClick={async () => { playSfx('tap'); try { if (navigator.share) await navigator.share({ title: document.title, text: 'Dosto, yeh apni school wali yaadon ka page hai. Dekh ke bata kaunsi photo yaad hai?', url: location.href }); else { await navigator.clipboard.writeText(location.href); onToast('Link copy ho gaya. Group mein bhej de!'); } } catch (e) { if ((e as Error).name !== 'AbortError') onToast('Link ready hai—copy karke bhej dena.'); } }}>Doston ko bhej <span>↗</span></button><Link to="/heoster" onClick={() => playSfx('flip')}>Heoster se mil <span>→</span></Link></div><span className="sendoff-scribble">yaad rakhna, attendance optional thi. dosti nahi.</span></section>
       </main>
 
-      <footer className="footer"><Link to="/" className="brand-lockup"><span className="brand-seal">SY</span><span>SAARE YAAR<small>CLASS WALI YAARI · 2024</small></span></Link><p>59 photos · 30 dost · likes saved on this device</p><span className="footer-status">STATIC ARCHIVE · NO SERVER OR DATABASE · CREATED BY HARSH ‘HEOSTER’ · INDIA</span></footer>
+      <footer className="footer"><Link to="/mobile" className="brand-lockup"><span className="brand-seal">SY</span><span>SAARE YAAR<small>CLASS WALI YAARI · 2024</small></span></Link><p>59 photos · 30 dost · likes saved on this device</p><span className="footer-status">STATIC ARCHIVE · NO SERVER OR DATABASE · CREATED BY HARSH ‘HEOSTER’ · INDIA</span></footer>
 
       {viewerIndex !== null && photos[viewerIndex] ? (
         <MemoryViewer

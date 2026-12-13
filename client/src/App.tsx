@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, Route, Routes, useLocation, useNavigationType, useParams } from 'react-router-dom';
+import { Link, Navigate, Route, Routes, useLocation, useNavigationType, useParams } from 'react-router-dom';
 const PhotoRide = lazy(() => import('./components/PhotoRide'));
 const HeosterPage = lazy(() => import('./components/HeosterPage'));
 const FriendPage = lazy(() => import('./components/FriendPage'));
@@ -210,6 +210,23 @@ function PhotoRoute({ onToast }: { onToast: (message: string) => void }) {
   return <Home onToast={onToast} photoId={id} />;
 }
 
+// Phones land on the crafted /mobile experience automatically; desktop
+// keeps the full landing page. Hash links (/#story, /#ride…) survive the
+// swap so in-page anchors keep working on the mobile page.
+function HomeRoute({ onToast }: { onToast: (message: string) => void }) {
+  const location = useLocation();
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 700px), (pointer: coarse)').matches);
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 700px), (pointer: coarse)');
+    const update = () => setIsMobile(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  if (isMobile) return <Navigate to={{ pathname: '/mobile', hash: location.hash }} replace />;
+  return <Home onToast={onToast} />;
+}
+
 function Footer() {
   return <footer className="footer"><Link to="/" className="brand-lockup"><span className="brand-seal">SY</span><span>SAARE YAAR<small>CLASS WALI YAARI · 2024</small></span></Link><p>59 photos · 30 dost · likes saved on this device</p><span className="footer-status">STATIC ARCHIVE · NO SERVER OR DATABASE · CREATED BY HARSH ‘HEOSTER’ · INDIA</span></footer>;
 }
@@ -272,7 +289,7 @@ export default function App() {
     <ScrollManager />
     <div className="scroll-vine" aria-hidden="true" />
     <div className="film-grain" aria-hidden="true" />
-    <Routes><Route path="/" element={<Home onToast={setToast} />} /><Route path="/photos/:id" element={<PhotoRoute onToast={setToast} />} /><Route path="/heoster" element={<><Header /><Suspense fallback={<main className="not-found">Heoster ka page khul raha hai…</main>}><HeosterPage /></Suspense><Footer /></>} /><Route path="/friends/:slug" element={<><Header /><Suspense fallback={<main className="friend-profile-loading">Dost ka page khul raha hai…</main>}><FriendPage /></Suspense><Footer /></>} /><Route path="/mobile" element={<Suspense fallback={<main className="ride-loading">Mobile experience khul rahi hai…</main>}><MobileLanding onToast={setToast} /></Suspense>} /><Route path="*" element={<><Header /><main className="not-found"><h1>Arre, yeh page toh gayab hai.</h1><Link to="/">Gang ke paas wapas aa ↗</Link></main><Footer /></>} /></Routes>
+    <Routes><Route path="/" element={<HomeRoute onToast={setToast} />} /><Route path="/photos/:id" element={<PhotoRoute onToast={setToast} />} /><Route path="/heoster" element={<><Header /><Suspense fallback={<main className="not-found">Heoster ka page khul raha hai…</main>}><HeosterPage /></Suspense><Footer /></>} /><Route path="/friends/:slug" element={<><Header /><Suspense fallback={<main className="friend-profile-loading">Dost ka page khul raha hai…</main>}><FriendPage /></Suspense><Footer /></>} /><Route path="/mobile" element={<Suspense fallback={<main className="ride-loading">Mobile experience khul rahi hai…</main>}><MobileLanding onToast={setToast} /></Suspense>} /><Route path="*" element={<><Header /><main className="not-found"><h1>Arre, yeh page toh gayab hai.</h1><Link to="/">Gang ke paas wapas aa ↗</Link></main><Footer /></>} /></Routes>
     <CareReminder />{toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
   </></BackgroundMusicProvider>;
 }
